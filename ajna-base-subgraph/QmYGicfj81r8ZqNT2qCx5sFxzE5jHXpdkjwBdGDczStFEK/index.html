@@ -1,0 +1,457 @@
+dataSources:
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmQ1Gsmp6ZJM89sPjtp84C1VJG1fEv8grS4koG7jdZLouM
+          name: PositionManager
+        - file:
+            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+          name: ERC721
+        - file:
+            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+          name: PoolInfoUtils
+      apiVersion: 0.0.7
+      entities:
+        - Approval
+        - ApprovalForAll
+        - Burn
+        - MemorializePosition
+        - Mint
+        - MoveLiquidity
+        - RedeemPosition
+        - Transfer
+      eventHandlers:
+        - event: 'Approval(indexed address,indexed address,indexed uint256)'
+          handler: handleApproval
+        - event: 'ApprovalForAll(indexed address,indexed address,bool)'
+          handler: handleApprovalForAll
+        - event: 'Burn(indexed address,indexed uint256)'
+          handler: handleBurn
+        - event: 'MemorializePosition(indexed address,uint256,uint256[])'
+          handler: handleMemorializePosition
+        - event: 'Mint(indexed address,indexed address,uint256)'
+          handler: handleMint
+        - event: >-
+            MoveLiquidity(indexed
+            address,uint256,uint256,uint256,uint256,uint256)
+          handler: handleMoveLiquidity
+        - event: 'RedeemPosition(indexed address,uint256,uint256[])'
+          handler: handleRedeemPosition
+        - event: 'Transfer(indexed address,indexed address,indexed uint256)'
+          handler: handleTransfer
+      file:
+        /: /ipfs/QmUFqDNTDV2JrC5G6rdT6Bmin4q8bQ4JVP4EpA5LHRqEDq
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: PositionManager
+    network: base
+    source:
+      abi: PositionManager
+      address: '0x59710a4149A27585f1841b5783ac704a08274e64'
+      startBlock: 9367126
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmR3AjYRZ4A3NquLWgBU53YVMhQDYn2JYYpkA3AM1RXiUi
+          name: ERC20PoolFactory
+        - file:
+            /: /ipfs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
+          name: ERC20Pool
+        - file:
+            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+          name: ERC20
+        - file:
+            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+          name: PoolInfoUtils
+        - file:
+            /: /ipfs/QmeeSKavrwiGsKShWPwCwWRmhXKVRsoYJiin8XTXu9DCmG
+          name: DSToken
+      apiVersion: 0.0.7
+      entities:
+        - PoolCreated
+      eventHandlers:
+        - event: 'PoolCreated(address,bytes32)'
+          handler: handlePoolCreated
+      file:
+        /: /ipfs/Qmbb7Jd5iPZ5BehQdyevkK2XJA8qEUGhh5RdbskonBWwwd
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: ERC20PoolFactory
+    network: base
+    source:
+      abi: ERC20PoolFactory
+      address: '0x214f62B5836D83f3D6c4f71F174209097B1A779C'
+      startBlock: 9367126
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/Qmaox8UMoXSwrnpE8qNKendezpoRQDYSnZezzpbfxfJBkn
+          name: ERC721PoolFactory
+        - file:
+            /: /ipfs/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
+          name: ERC721Pool
+        - file:
+            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+          name: ERC20
+        - file:
+            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+          name: ERC721
+        - file:
+            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+          name: PoolInfoUtils
+      apiVersion: 0.0.7
+      entities:
+        - PoolCreated
+      eventHandlers:
+        - event: 'PoolCreated(address,bytes32)'
+          handler: handlePoolCreated
+      file:
+        /: /ipfs/QmNNUqhgWw7ztNvLs4eDwmeGgwf8KfcBQPRXr9iFAs2u82
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: ERC721PoolFactory
+    network: base
+    source:
+      abi: ERC721PoolFactory
+      address: '0xeefEC5d1Cc4bde97279d01D88eFf9e0fEe981769'
+      startBlock: 9367126
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmW4QosrGHt5eJ6QdXaYrurfjWTdCCEYSAoxqE6BGAHPA3
+          name: GrantFund
+      apiVersion: 0.0.7
+      entities:
+        - DelegateRewardClaimed
+        - FundTreasury
+        - FundedSlateUpdated
+        - ProposalCreated
+        - ProposalExecuted
+        - DistributionPeriodStarted
+        - VoteCast
+      eventHandlers:
+        - event: 'DelegateRewardClaimed(indexed address,indexed uint256,uint256)'
+          handler: handleDelegateRewardClaimed
+        - event: 'FundTreasury(uint256,uint256)'
+          handler: handleFundTreasury
+        - event: 'FundedSlateUpdated(indexed uint256,indexed bytes32)'
+          handler: handleFundedSlateUpdated
+        - event: >-
+            ProposalCreated(uint256,address,address[],uint256[],string[],bytes[],uint256,uint256,string)
+          handler: handleProposalCreated
+        - event: ProposalExecuted(uint256)
+          handler: handleProposalExecuted
+        - event: 'DistributionPeriodStarted(indexed uint256,uint256,uint256)'
+          handler: handleDistributionPeriodStarted
+        - event: 'VoteCast(indexed address,uint256,uint8,uint256,string)'
+          handler: handleVoteCast
+      file:
+        /: /ipfs/QmW72KtHtTKGhwE6myBS6yBp35raojUbEU5xJRdENK5vBp
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: GrantFund
+    network: base
+    source:
+      abi: GrantFund
+      address: '0x0000000000000000000000000000000000000000'
+      startBlock: 8797468
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmWbxSyHBvJKiphUriPBESnrzpVAMEPbrTFmoqRByszGy9
+          name: AjnaToken
+      apiVersion: 0.0.7
+      entities:
+        - DelegateChanged
+        - DelegateVotesChanged
+      eventHandlers:
+        - event: 'DelegateChanged(indexed address,indexed address,indexed address)'
+          handler: handleDelegateChanged
+        - event: 'DelegateVotesChanged(indexed address,uint256,uint256)'
+          handler: handleDelegateVotesChanged
+      file:
+        /: /ipfs/QmW2mUhWoTRWUsUQxpc1fGHQZHPx3XvYmErDcpUPVUgza4
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: AjnaToken
+    network: base
+    source:
+      abi: AjnaToken
+      address: '0xf0f326af3b1Ed943ab95C29470730CC8Cf66ae47'
+      startBlock: 3055193
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmcAjppxFpJa6ww1hJjRfxuHeYyMShzJZQohswP1RoMZmP
+          name: BurnWrappedAjna
+      apiVersion: 0.0.7
+      entities:
+        - BurnWrap
+      eventHandlers:
+        - event: 'Transfer(indexed address,indexed address,uint256)'
+          handler: handleTransfer
+      file:
+        /: /ipfs/QmYTzc2HyUAkEXr4GS6nzfCEf2zWmcZhT7dTaeFo3cdrU7
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: BurnWrappedAjna
+    network: base
+    source:
+      abi: BurnWrappedAjna
+      address: '0x0000000000000000000000000000000000000000'
+      startBlock: 3055193
+schema:
+  file:
+    /: /ipfs/QmcELd6HhHvif9pvVEhoAfLiEo69NcjfKUQXHRzkWxuDCC
+specVersion: 0.0.5
+templates:
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+          name: ERC20
+        - file:
+            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+          name: ERC721
+        - file:
+            /: /ipfs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
+          name: ERC20Pool
+        - file:
+            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+          name: PoolInfoUtils
+        - file:
+            /: /ipfs/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
+          name: PoolInfoUtilsMulticall
+      apiVersion: 0.0.7
+      entities:
+        - AddCollateral
+        - AddQuoteToken
+        - ApproveLPTransferors
+        - AuctionSettle
+        - BondWithdrawn
+        - BucketBankruptcy
+        - BucketTake
+        - BucketTakeLPAwarded
+        - DecreaseLPAllowance
+        - DrawDebt
+        - IncreaseLPAllowance
+        - Kick
+        - LoanStamped
+        - MoveQuoteToken
+        - RemoveCollateral
+        - RemoveQuoteToken
+        - RepayDebt
+        - ReserveAuctionKick
+        - ReserveAuctionTake
+        - ResetInterestRate
+        - RevokeLPAllowance
+        - RevokeLPTransferors
+        - Settle
+        - Take
+        - TransferLP
+        - UpdateInterestRate
+      eventHandlers:
+        - event: 'AddCollateral(indexed address,indexed uint256,uint256,uint256)'
+          handler: handleAddCollateral
+        - event: >-
+            AddQuoteToken(indexed address,indexed
+            uint256,uint256,uint256,uint256)
+          handler: handleAddQuoteToken
+        - event: 'ApproveLPTransferors(indexed address,address[])'
+          handler: handleApproveLPTransferors
+        - event: 'AuctionSettle(indexed address,uint256)'
+          handler: handleAuctionSettle
+        - event: 'BondWithdrawn(indexed address,indexed address,uint256)'
+          handler: handleBondWithdrawn
+        - event: 'BucketBankruptcy(indexed uint256,uint256)'
+          handler: handleBucketBankruptcy
+        - event: 'BucketTake(indexed address,uint256,uint256,uint256,uint256,bool)'
+          handler: handleBucketTake
+        - event: 'BucketTakeLPAwarded(indexed address,indexed address,uint256,uint256)'
+          handler: handleBucketTakeLPAwarded
+        - event: >-
+            DecreaseLPAllowance(indexed address,indexed
+            address,uint256[],uint256[])
+          handler: handleDecreaseLPAllowance
+        - event: 'DrawDebt(indexed address,uint256,uint256,uint256)'
+          handler: handleDrawDebt
+        - event: 'Flashloan(indexed address,indexed address,uint256)'
+          handler: handleFlashloan
+        - event: >-
+            IncreaseLPAllowance(indexed address,indexed
+            address,uint256[],uint256[])
+          handler: handleIncreaseLPAllowance
+        - event: 'Kick(indexed address,uint256,uint256,uint256)'
+          handler: handleKick
+        - event: 'KickReserveAuction(uint256,uint256,uint256)'
+          handler: handleReserveAuctionKick
+        - event: LoanStamped(indexed address)
+          handler: handleLoanStamped
+        - event: >-
+            MoveQuoteToken(indexed address,indexed uint256,indexed
+            uint256,uint256,uint256,uint256,uint256)
+          handler: handleMoveQuoteToken
+        - event: 'RemoveCollateral(indexed address,indexed uint256,uint256,uint256)'
+          handler: handleRemoveCollateral
+        - event: >-
+            RemoveQuoteToken(indexed address,indexed
+            uint256,uint256,uint256,uint256)
+          handler: handleRemoveQuoteToken
+        - event: 'RepayDebt(indexed address,uint256,uint256,uint256)'
+          handler: handleRepayDebt
+        - event: 'ReserveAuction(uint256,uint256,uint256)'
+          handler: handleReserveAuctionTake
+        - event: 'ResetInterestRate(uint256,uint256)'
+          handler: handleResetInterestRate
+        - event: 'RevokeLPAllowance(indexed address,indexed address,uint256[])'
+          handler: handleRevokeLPAllowance
+        - event: 'RevokeLPTransferors(indexed address,address[])'
+          handler: handleRevokeLPTransferors
+        - event: 'Settle(indexed address,uint256)'
+          handler: handleSettle
+        - event: 'Take(indexed address,uint256,uint256,uint256,bool)'
+          handler: handleTake
+        - event: 'TransferLP(address,address,uint256[],uint256)'
+          handler: handleTransferLP
+        - event: 'UpdateInterestRate(uint256,uint256)'
+          handler: handleUpdateInterestRate
+      file:
+        /: /ipfs/QmSQgCfWZGP3Duaw5JbbC6UfN2DJWtXjic35xRaiiPhUPF
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: ERC20Pool
+    network: base
+    source:
+      abi: ERC20Pool
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+          name: ERC20
+        - file:
+            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+          name: ERC721
+        - file:
+            /: /ipfs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
+          name: ERC20Pool
+        - file:
+            /: /ipfs/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
+          name: ERC721Pool
+        - file:
+            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+          name: PoolInfoUtils
+        - file:
+            /: /ipfs/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
+          name: PoolInfoUtilsMulticall
+      apiVersion: 0.0.7
+      entities:
+        - AddCollateralNFT
+        - AddQuoteToken
+        - ApproveLPTransferors
+        - AuctionNFTSettle
+        - BondWithdrawn
+        - BucketBankruptcy
+        - BucketTake
+        - BucketTakeLPAwarded
+        - DecreaseLPAllowance
+        - DrawDebtNFT
+        - IncreaseLPAllowance
+        - Kick
+        - LoanStamped
+        - MergeOrRemoveCollateralNFT
+        - MoveQuoteToken
+        - RemoveCollateral
+        - RemoveQuoteToken
+        - RepayDebt
+        - ReserveAuctionKick
+        - ReserveAuctionTake
+        - ResetInterestRate
+        - RevokeLPAllowance
+        - RevokeLPTransferors
+        - Settle
+        - Take
+        - TransferLP
+        - UpdateInterestRate
+      eventHandlers:
+        - event: 'AddCollateralNFT(indexed address,indexed uint256,uint256[],uint256)'
+          handler: handleAddCollateralNFT
+        - event: >-
+            AddQuoteToken(indexed address,indexed
+            uint256,uint256,uint256,uint256)
+          handler: handleAddQuoteToken
+        - event: 'ApproveLPTransferors(indexed address,address[])'
+          handler: handleApproveLPTransferors
+        - event: 'AuctionNFTSettle(indexed address,uint256,uint256,uint256)'
+          handler: handleAuctionNFTSettle
+        - event: 'BondWithdrawn(indexed address,indexed address,uint256)'
+          handler: handleBondWithdrawn
+        - event: 'BucketBankruptcy(indexed uint256,uint256)'
+          handler: handleBucketBankruptcy
+        - event: 'BucketTake(indexed address,uint256,uint256,uint256,uint256,bool)'
+          handler: handleBucketTake
+        - event: 'BucketTakeLPAwarded(indexed address,indexed address,uint256,uint256)'
+          handler: handleBucketTakeLPAwarded
+        - event: >-
+            DecreaseLPAllowance(indexed address,indexed
+            address,uint256[],uint256[])
+          handler: handleDecreaseLPAllowance
+        - event: 'DrawDebtNFT(indexed address,uint256,uint256[],uint256)'
+          handler: handleDrawDebtNFT
+        - event: 'Flashloan(indexed address,indexed address,uint256)'
+          handler: handleFlashloan
+        - event: >-
+            IncreaseLPAllowance(indexed address,indexed
+            address,uint256[],uint256[])
+          handler: handleIncreaseLPAllowance
+        - event: 'Kick(indexed address,uint256,uint256,uint256)'
+          handler: handleKick
+        - event: 'KickReserveAuction(uint256,uint256,uint256)'
+          handler: handleReserveAuctionKick
+        - event: LoanStamped(indexed address)
+          handler: handleLoanStamped
+        - event: 'MergeOrRemoveCollateralNFT(indexed address,uint256,uint256)'
+          handler: handleMergeOrRemoveCollateralNFT
+        - event: >-
+            MoveQuoteToken(indexed address,indexed uint256,indexed
+            uint256,uint256,uint256,uint256,uint256)
+          handler: handleMoveQuoteToken
+        - event: 'RemoveCollateral(indexed address,indexed uint256,uint256,uint256)'
+          handler: handleRemoveCollateral
+        - event: >-
+            RemoveQuoteToken(indexed address,indexed
+            uint256,uint256,uint256,uint256)
+          handler: handleRemoveQuoteToken
+        - event: 'RepayDebt(indexed address,uint256,uint256,uint256)'
+          handler: handleRepayDebt
+        - event: 'ReserveAuction(uint256,uint256,uint256)'
+          handler: handleReserveAuctionTake
+        - event: 'ResetInterestRate(uint256,uint256)'
+          handler: handleResetInterestRate
+        - event: 'RevokeLPAllowance(indexed address,indexed address,uint256[])'
+          handler: handleRevokeLPAllowance
+        - event: 'RevokeLPTransferors(indexed address,address[])'
+          handler: handleRevokeLPTransferors
+        - event: 'Settle(indexed address,uint256)'
+          handler: handleSettle
+        - event: 'Take(indexed address,uint256,uint256,uint256,bool)'
+          handler: handleTake
+        - event: 'TransferLP(address,address,uint256[],uint256)'
+          handler: handleTransferLP
+        - event: 'UpdateInterestRate(uint256,uint256)'
+          handler: handleUpdateInterestRate
+      file:
+        /: /ipfs/QmZQPAtGFa9BhfejfE1c3WDRJaAF2wgRUxxLvfTj71gxu4
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: ERC721Pool
+    network: base
+    source:
+      abi: ERC721Pool
