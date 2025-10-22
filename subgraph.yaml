@@ -2,14 +2,11 @@ dataSources:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/QmQ1Gsmp6ZJM89sPjtp84C1VJG1fEv8grS4koG7jdZLouM
+        - file: ./ipfs_blobs/QmQ1Gsmp6ZJM89sPjtp84C1VJG1fEv8grS4koG7jdZLouM
           name: PositionManager
-        - file:
-            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+        - file: ./ipfs_blobs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
           name: ERC721
-        - file:
-            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+        - file: ./ipfs_blobs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
           name: PoolInfoUtils
       apiVersion: 0.0.7
       entities:
@@ -40,8 +37,7 @@ dataSources:
           handler: handleRedeemPosition
         - event: 'Transfer(indexed address,indexed address,indexed uint256)'
           handler: handleTransfer
-      file:
-        /: /ipfs/QmUFqDNTDV2JrC5G6rdT6Bmin4q8bQ4JVP4EpA5LHRqEDq
+      file: ./ipfs_blobs/QmUFqDNTDV2JrC5G6rdT6Bmin4q8bQ4JVP4EpA5LHRqEDq
       kind: ethereum/events
       language: wasm/assemblyscript
     name: PositionManager
@@ -53,20 +49,15 @@ dataSources:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/QmR3AjYRZ4A3NquLWgBU53YVMhQDYn2JYYpkA3AM1RXiUi
+        - file: ./ipfs_blobs/QmR3AjYRZ4A3NquLWgBU53YVMhQDYn2JYYpkA3AM1RXiUi
           name: ERC20PoolFactory
-        - file:
-            /: /ipfs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
+        - file: ./ipfs_blobs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
           name: ERC20Pool
-        - file:
-            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+        - file: ./ipfs_blobs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
           name: ERC20
-        - file:
-            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+        - file: ./ipfs_blobs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
           name: PoolInfoUtils
-        - file:
-            /: /ipfs/QmeeSKavrwiGsKShWPwCwWRmhXKVRsoYJiin8XTXu9DCmG
+        - file: ./ipfs_blobs/QmeeSKavrwiGsKShWPwCwWRmhXKVRsoYJiin8XTXu9DCmG
           name: DSToken
       apiVersion: 0.0.7
       entities:
@@ -74,8 +65,7 @@ dataSources:
       eventHandlers:
         - event: 'PoolCreated(address,bytes32)'
           handler: handlePoolCreated
-      file:
-        /: /ipfs/Qmbb7Jd5iPZ5BehQdyevkK2XJA8qEUGhh5RdbskonBWwwd
+      file: ./ipfs_blobs/Qmbb7Jd5iPZ5BehQdyevkK2XJA8qEUGhh5RdbskonBWwwd
       kind: ethereum/events
       language: wasm/assemblyscript
     name: ERC20PoolFactory
@@ -87,20 +77,15 @@ dataSources:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/Qmaox8UMoXSwrnpE8qNKendezpoRQDYSnZezzpbfxfJBkn
+        - file: ./ipfs_blobs/Qmaox8UMoXSwrnpE8qNKendezpoRQDYSnZezzpbfxfJBkn
           name: ERC721PoolFactory
-        - file:
-            /: /ipfs/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
+        - file: ./ipfs_blobs/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
           name: ERC721Pool
-        - file:
-            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+        - file: ./ipfs_blobs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
           name: ERC20
-        - file:
-            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+        - file: ./ipfs_blobs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
           name: ERC721
-        - file:
-            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+        - file: ./ipfs_blobs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
           name: PoolInfoUtils
       apiVersion: 0.0.7
       entities:
@@ -108,8 +93,7 @@ dataSources:
       eventHandlers:
         - event: 'PoolCreated(address,bytes32)'
           handler: handlePoolCreated
-      file:
-        /: /ipfs/QmNNUqhgWw7ztNvLs4eDwmeGgwf8KfcBQPRXr9iFAs2u82
+      file: ./ipfs_blobs/QmNNUqhgWw7ztNvLs4eDwmeGgwf8KfcBQPRXr9iFAs2u82
       kind: ethereum/events
       language: wasm/assemblyscript
     name: ERC721PoolFactory
@@ -121,8 +105,7 @@ dataSources:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/QmW4QosrGHt5eJ6QdXaYrurfjWTdCCEYSAoxqE6BGAHPA3
+        - file: ./ipfs_blobs/QmW4QosrGHt5eJ6QdXaYrurfjWTdCCEYSAoxqE6BGAHPA3
           name: GrantFund
       apiVersion: 0.0.7
       entities:
@@ -149,8 +132,7 @@ dataSources:
           handler: handleDistributionPeriodStarted
         - event: 'VoteCast(indexed address,uint256,uint8,uint256,string)'
           handler: handleVoteCast
-      file:
-        /: /ipfs/QmW72KtHtTKGhwE6myBS6yBp35raojUbEU5xJRdENK5vBp
+      file: ./ipfs_blobs/QmW72KtHtTKGhwE6myBS6yBp35raojUbEU5xJRdENK5vBp
       kind: ethereum/events
       language: wasm/assemblyscript
     name: GrantFund
@@ -162,8 +144,7 @@ dataSources:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/QmWbxSyHBvJKiphUriPBESnrzpVAMEPbrTFmoqRByszGy9
+        - file: ./ipfs_blobs/QmWbxSyHBvJKiphUriPBESnrzpVAMEPbrTFmoqRByszGy9
           name: AjnaToken
       apiVersion: 0.0.7
       entities:
@@ -174,8 +155,7 @@ dataSources:
           handler: handleDelegateChanged
         - event: 'DelegateVotesChanged(indexed address,uint256,uint256)'
           handler: handleDelegateVotesChanged
-      file:
-        /: /ipfs/QmW2mUhWoTRWUsUQxpc1fGHQZHPx3XvYmErDcpUPVUgza4
+      file: ./ipfs_blobs/QmW2mUhWoTRWUsUQxpc1fGHQZHPx3XvYmErDcpUPVUgza4
       kind: ethereum/events
       language: wasm/assemblyscript
     name: AjnaToken
@@ -187,8 +167,7 @@ dataSources:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/QmcAjppxFpJa6ww1hJjRfxuHeYyMShzJZQohswP1RoMZmP
+        - file: ./ipfs_blobs/QmcAjppxFpJa6ww1hJjRfxuHeYyMShzJZQohswP1RoMZmP
           name: BurnWrappedAjna
       apiVersion: 0.0.7
       entities:
@@ -196,8 +175,7 @@ dataSources:
       eventHandlers:
         - event: 'Transfer(indexed address,indexed address,uint256)'
           handler: handleTransfer
-      file:
-        /: /ipfs/QmYTzc2HyUAkEXr4GS6nzfCEf2zWmcZhT7dTaeFo3cdrU7
+      file: ./ipfs_blobs/QmYTzc2HyUAkEXr4GS6nzfCEf2zWmcZhT7dTaeFo3cdrU7
       kind: ethereum/events
       language: wasm/assemblyscript
     name: BurnWrappedAjna
@@ -207,27 +185,21 @@ dataSources:
       address: '0x0000000000000000000000000000000000000000'
       startBlock: 3055193
 schema:
-  file:
-    /: /ipfs/QmcELd6HhHvif9pvVEhoAfLiEo69NcjfKUQXHRzkWxuDCC
+  file: ./ipfs_blobs/QmcELd6HhHvif9pvVEhoAfLiEo69NcjfKUQXHRzkWxuDCC
 specVersion: 0.0.5
 templates:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+        - file: ./ipfs_blobs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
           name: ERC20
-        - file:
-            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+        - file: ./ipfs_blobs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
           name: ERC721
-        - file:
-            /: /ipfs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
+        - file: ./ipfs_blobs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
           name: ERC20Pool
-        - file:
-            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+        - file: ./ipfs_blobs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
           name: PoolInfoUtils
-        - file:
-            /: /ipfs/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
+        - file: ./ipfs_blobs/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
           name: PoolInfoUtilsMulticall
       apiVersion: 0.0.7
       entities:
@@ -322,8 +294,7 @@ templates:
           handler: handleTransferLP
         - event: 'UpdateInterestRate(uint256,uint256)'
           handler: handleUpdateInterestRate
-      file:
-        /: /ipfs/QmSQgCfWZGP3Duaw5JbbC6UfN2DJWtXjic35xRaiiPhUPF
+      file: ./ipfs_blobs/QmSQgCfWZGP3Duaw5JbbC6UfN2DJWtXjic35xRaiiPhUPF
       kind: ethereum/events
       language: wasm/assemblyscript
     name: ERC20Pool
@@ -333,23 +304,17 @@ templates:
   - kind: ethereum
     mapping:
       abis:
-        - file:
-            /: /ipfs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
+        - file: ./ipfs_blobs/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
           name: ERC20
-        - file:
-            /: /ipfs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
+        - file: ./ipfs_blobs/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
           name: ERC721
-        - file:
-            /: /ipfs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
+        - file: ./ipfs_blobs/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
           name: ERC20Pool
-        - file:
-            /: /ipfs/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
+        - file: ./ipfs_blobs/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
           name: ERC721Pool
-        - file:
-            /: /ipfs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
+        - file: ./ipfs_blobs/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
           name: PoolInfoUtils
-        - file:
-            /: /ipfs/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
+        - file: ./ipfs_blobs/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
           name: PoolInfoUtilsMulticall
       apiVersion: 0.0.7
       entities:
@@ -447,8 +412,7 @@ templates:
           handler: handleTransferLP
         - event: 'UpdateInterestRate(uint256,uint256)'
           handler: handleUpdateInterestRate
-      file:
-        /: /ipfs/QmZQPAtGFa9BhfejfE1c3WDRJaAF2wgRUxxLvfTj71gxu4
+      file: ./ipfs_blobs/QmZQPAtGFa9BhfejfE1c3WDRJaAF2wgRUxxLvfTj71gxu4
       kind: ethereum/events
       language: wasm/assemblyscript
     name: ERC721Pool
