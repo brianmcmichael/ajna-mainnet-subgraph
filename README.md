@@ -17,9 +17,9 @@ npm install
 npm run build
 ```
 
-This runs the locally vendored version of `@graphprotocol/graph-cli`, which has
-been patched to accept precompiled WASM mappings and simply copy them into the
-build output.
+This runs the locally vendored version of `@graphprotocol/graph-cli`, which is
+patched during `npm install` (see `scripts/apply-graph-cli-patch.sh`) to accept
+precompiled WASM mappings and simply copy them into the build output.
 
 ## Deployment
 

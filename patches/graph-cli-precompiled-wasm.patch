@@ -1,0 +1,110 @@
+diff --git a/node_modules/@graphprotocol/graph-cli/dist/compiler/index.js b/node_modules/@graphprotocol/graph-cli/dist/compiler/index.js
+index 2f3f4a5..b8d0c12 100644
+--- a/node_modules/@graphprotocol/graph-cli/dist/compiler/index.js
++++ b/node_modules/@graphprotocol/graph-cli/dist/compiler/index.js
+@@ -235,7 +235,9 @@ export default class Compiler {
+             const dataSourceName = dataSource.getIn(['name']);
+             const baseDir = this.sourceDir;
+             const absoluteMappingPath = path.resolve(baseDir, mappingPath);
+             const inputFile = path.relative(baseDir, absoluteMappingPath);
++            const mappingBuffer = fs.readFileSync(absoluteMappingPath);
++            const isPrecompiled = mappingBuffer.subarray(0, 4).equals(Buffer.from([0, 0x61, 0x73, 0x6d]));
+             this._validateMappingContent(absoluteMappingPath);
+             // If the file has already been compiled elsewhere, just use that output
+             // file and return early
+             const inputCacheKey = this.cacheKeyForFile(absoluteMappingPath);
+@@ -250,20 +252,26 @@ export default class Compiler {
+                 return outFile;
+             }
+             const outFile = path.resolve(this.subgraphDir(this.options.outputDir, dataSource), this.options.outputFormat == 'wasm' ? `${dataSourceName}.wasm` : `${dataSourceName}.wast`);
+-            step(spinner, 'Compile data source:', `${dataSourceName} => ${this.displayPath(outFile)}`);
+-            const outputFile = path.relative(baseDir, outFile);
+-            // Create output directory
+             fs.mkdirsSync(path.dirname(outFile));
+-            const libs = this.libsDirs.join(',');
+-            if (!this.globalsFile) {
+-                throw Error('Could not locate `@graphprotocol/graph-ts` package in parent directories of subgraph manifest.');
+-            }
+-            const global = path.relative(baseDir, this.globalsFile);
+-            asc.compile({
+-                inputFile,
+-                global,
+-                baseDir,
+-                libs,
+-                outputFile,
+-            });
++            if (isPrecompiled) {
++                step(spinner, 'Copy data source:', `${dataSourceName} => ${this.displayPath(outFile)}`);
++                fs.writeFileSync(outFile, mappingBuffer);
++            }
++            else {
++                step(spinner, 'Compile data source:', `${dataSourceName} => ${this.displayPath(outFile)}`);
++                const outputFile = path.relative(baseDir, outFile);
++                const libs = this.libsDirs.join(',');
++                if (!this.globalsFile) {
++                    throw Error('Could not locate `@graphprotocol/graph-ts` package in parent directories of subgraph manifest.');
++                }
++                const global = path.relative(baseDir, this.globalsFile);
++                asc.compile({
++                    inputFile,
++                    global,
++                    baseDir,
++                    libs,
++                    outputFile,
++                });
++            }
+             if (validate) {
+                 const missingHandlers = this._validateHandlersInWasm({
+                     pathToWasm: outFile,
+@@ -291,7 +299,9 @@ export default class Compiler {
+             const templateName = template.get('name');
+             const baseDir = this.sourceDir;
+             const absoluteMappingPath = path.resolve(baseDir, mappingPath);
+             const inputFile = path.relative(baseDir, absoluteMappingPath);
++            const mappingBuffer = fs.readFileSync(absoluteMappingPath);
++            const isPrecompiled = mappingBuffer.subarray(0, 4).equals(Buffer.from([0, 0x61, 0x73, 0x6d]));
+             this._validateMappingContent(absoluteMappingPath);
+             // If the file has already been compiled elsewhere, just use that output
+             // file and return early
+             const inputCacheKey = this.cacheKeyForFile(absoluteMappingPath);
+@@ -306,19 +316,25 @@ export default class Compiler {
+                 step(spinner, 'Compile data source template:', `${templateName} => ${this.displayPath(outFile)} (already compiled)`);
+                 return outFile;
+             }
+             const outFile = path.resolve(this.options.outputDir, 'templates', templateName, this.options.outputFormat == 'wasm' ? `${templateName}.wasm` : `${templateName}.wast`);
+-            step(spinner, 'Compile data source template:', `${templateName} => ${this.displayPath(outFile)}`);
+-            const outputFile = path.relative(baseDir, outFile);
+-            // Create output directory
+             fs.mkdirsSync(path.dirname(outFile));
+-            const libs = this.libsDirs.join(',');
+-            if (!this.globalsFile) {
+-                throw Error('Could not locate `@graphprotocol/graph-ts` package in parent directories of subgraph manifest.');
+-            }
+-            const global = path.relative(baseDir, this.globalsFile);
+-            asc.compile({
+-                inputFile,
+-                global,
+-                baseDir,
+-                libs,
+-                outputFile,
+-            });
++            if (isPrecompiled) {
++                step(spinner, 'Copy data source template:', `${templateName} => ${this.displayPath(outFile)}`);
++                fs.writeFileSync(outFile, mappingBuffer);
++            }
++            else {
++                step(spinner, 'Compile data source template:', `${templateName} => ${this.displayPath(outFile)}`);
++                const outputFile = path.relative(baseDir, outFile);
++                const libs = this.libsDirs.join(',');
++                if (!this.globalsFile) {
++                    throw Error('Could not locate `@graphprotocol/graph-ts` package in parent directories of subgraph manifest.');
++                }
++                const global = path.relative(baseDir, this.globalsFile);
++                asc.compile({
++                    inputFile,
++                    global,
++                    baseDir,
++                    libs,
++                    outputFile,
++                });
++            }
