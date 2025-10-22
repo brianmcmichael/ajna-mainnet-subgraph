@@ -39,7 +39,7 @@ dataSources:
           handler: handleTransfer
       file: ./ipfs_blobs/QmUFqDNTDV2JrC5G6rdT6Bmin4q8bQ4JVP4EpA5LHRqEDq
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: PositionManager
     network: mainnet
     source:
@@ -67,7 +67,7 @@ dataSources:
           handler: handlePoolCreated
       file: ./ipfs_blobs/Qmbb7Jd5iPZ5BehQdyevkK2XJA8qEUGhh5RdbskonBWwwd
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: ERC20PoolFactory
     network: mainnet
     source:
@@ -95,7 +95,7 @@ dataSources:
           handler: handlePoolCreated
       file: ./ipfs_blobs/QmNNUqhgWw7ztNvLs4eDwmeGgwf8KfcBQPRXr9iFAs2u82
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: ERC721PoolFactory
     network: mainnet
     source:
@@ -134,7 +134,7 @@ dataSources:
           handler: handleVoteCast
       file: ./ipfs_blobs/QmW72KtHtTKGhwE6myBS6yBp35raojUbEU5xJRdENK5vBp
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: GrantFund
     network: mainnet
     source:
@@ -157,7 +157,7 @@ dataSources:
           handler: handleDelegateVotesChanged
       file: ./ipfs_blobs/QmW2mUhWoTRWUsUQxpc1fGHQZHPx3XvYmErDcpUPVUgza4
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: AjnaToken
     network: mainnet
     source:
@@ -177,7 +177,7 @@ dataSources:
           handler: handleTransfer
       file: ./ipfs_blobs/QmYTzc2HyUAkEXr4GS6nzfCEf2zWmcZhT7dTaeFo3cdrU7
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: BurnWrappedAjna
     network: mainnet
     source:
@@ -296,7 +296,7 @@ templates:
           handler: handleUpdateInterestRate
       file: ./ipfs_blobs/QmSQgCfWZGP3Duaw5JbbC6UfN2DJWtXjic35xRaiiPhUPF
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: ERC20Pool
     network: mainnet
     source:
@@ -414,7 +414,7 @@ templates:
           handler: handleUpdateInterestRate
       file: ./ipfs_blobs/QmZQPAtGFa9BhfejfE1c3WDRJaAF2wgRUxxLvfTj71gxu4
       kind: ethereum/events
-      language: wasm/assemblyscript
+      language: wasm
     name: ERC721Pool
     network: mainnet
     source:

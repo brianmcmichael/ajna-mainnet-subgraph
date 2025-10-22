@@ -1,5 +1,5 @@
 # this supports both ERC20 and ERC721 tokens, as union types aren't currently supported
-type Token @entity(immutable: true) {
+type Token @entity(immutable: false) {
   # token address
   id: Bytes!
   # token symbol
@@ -25,7 +25,7 @@ type Token @entity(immutable: true) {
   # Pool ENTITIES #
   # # # # # # # # #
 
-type PoolFactory @entity(immutable: true) {
+type PoolFactory @entity(immutable: false) {
   # factory address
   id: Bytes!
   # indicates type of collateral (ERC20 or ERC721)
@@ -38,7 +38,7 @@ type PoolFactory @entity(immutable: true) {
   txCount: BigInt!
 }
 
-type Pool @entity(immutable: true) {
+type Pool @entity(immutable: false) {
   # pool address
   id: Bytes!
   # block pool was created at
@@ -130,7 +130,7 @@ type Pool @entity(immutable: true) {
   tokenIdsAllowed: [BigInt!]!
 }
 
-type Bucket @entity(immutable: true) {
+type Bucket @entity(immutable: false) {
   # bucket id: $poolAddress + '#' + $bucketIndex
   id: Bytes!
   # bucket index
@@ -156,7 +156,7 @@ type Bucket @entity(immutable: true) {
 }
 
 # lend occurs per bucket in a pool
-type Lend @entity(immutable: true) {
+type Lend @entity(immutable: false) {
   # Lend id: $bucketId + '|' + $accountId
   id: Bytes!
   # bucket to which a lend was made
@@ -178,7 +178,7 @@ type Lend @entity(immutable: true) {
 }
 
 # each borrower has only one loan with a pool
-type Loan @entity(immutable: true) {
+type Loan @entity(immutable: false) {
   # Loan id: $poolAddress + '|' + $borrowerId
   id: Bytes!
   # pool address
@@ -203,7 +203,7 @@ type Loan @entity(immutable: true) {
   t0Np: BigDecimal!
 }
 
-type Account @entity(immutable: true) {
+type Account @entity(immutable: false) {
   # address of the account
   id: Bytes!
   # list of pools in which an account is present
@@ -245,7 +245,7 @@ type Account @entity(immutable: true) {
   txCount: BigInt!
 }
 
-type LiquidationAuction @entity(immutable: true) {
+type LiquidationAuction @entity(immutable: false) {
   id: Bytes!                       # $poolAddress + '|' + $loanId + '|' + blockNumber
   pool: Pool!                      # pool in which the liquidation occurred
   borrower: Bytes!                 # address of the borrower being liquidated
@@ -273,7 +273,7 @@ type LiquidationAuction @entity(immutable: true) {
 
 # tracks the reserve auction process across multiple takes in a single auction
 # used as start and take events are emitted as ReserveAuction
-type ReserveAuction @entity(immutable: true) {
+type ReserveAuction @entity(immutable: false) {
   id: Bytes!                    # $poolAddress + '|' + $burnEpoch
   pool: Pool!                   # Pool in which the reserve auction occurred
   claimableReservesRemaining: BigDecimal! # uint256 claimable reserves remaining at start or at latest take
@@ -285,7 +285,7 @@ type ReserveAuction @entity(immutable: true) {
 }
 
 # LP transferors approved by a lender for a pool, updated upon Approve/RevokeLpTransferors
-type LPTransferorList @entity(immutable: true) {
+type LPTransferorList @entity(immutable: false) {
   id: Bytes! # $poolAddress + '|' + $lender
   pool: Pool! # pool in which these transferors have been approved
   lender: Bytes! # address of the lender who has approved transferors
@@ -293,14 +293,14 @@ type LPTransferorList @entity(immutable: true) {
 }
 
 # represents a LP allowance for a single bucket
-type LPAllowance @entity(immutable: true) {
+type LPAllowance @entity(immutable: false) {
   id: Bytes!          # LPAllowanceList.id + '|' + $index
   index: Int!         # bucket index where an allowance has been granted
   amount: BigDecimal! # size of the allowance (measured in LP)
 }
 
 # updated upon Increase/Decrease/RevokeLPAllowance
-type LPAllowanceList @entity(immutable: true) {
+type LPAllowanceList @entity(immutable: false) {
   id: Bytes! # $poolAddress + '|' + $lender + '|' + $spender
   pool: Pool! # pool in which LP allowances have been granted
   lender: Bytes! # address of the lender who has granted an allowance
@@ -312,7 +312,7 @@ type LPAllowanceList @entity(immutable: true) {
   # ERC20 Pool Events #
   # # # # # # # # # # #
 
-type AddCollateral @entity(immutable: true) {
+type AddCollateral @entity(immutable: false) {
   id: Bytes!
   pool: Pool!            # Pool to which collateral was added
   bucket: Bucket!        # Bucket to which collateral was added
@@ -325,7 +325,7 @@ type AddCollateral @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type AddQuoteToken @entity(immutable: true) {
+type AddQuoteToken @entity(immutable: false) {
   id: Bytes!
   pool: Pool!            # Pool to which quote was added
   bucket: Bucket!        # Bucket to which quote was added
@@ -340,7 +340,7 @@ type AddQuoteToken @entity(immutable: true) {
 }
 
 # emitted when auction has been removed from the liquidation queue
-type AuctionSettle @entity(immutable: true) {
+type AuctionSettle @entity(immutable: false) {
   id: Bytes!
   pool: Pool!             # Pool whose debt was settled
   loan: Loan!             # Loan which was settled
@@ -351,7 +351,7 @@ type AuctionSettle @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type BondWithdrawn @entity(immutable: true) {
+type BondWithdrawn @entity(immutable: false) {
   id: Bytes!
   kicker: Bytes!      # address
   reciever: Bytes!    # address
@@ -361,7 +361,7 @@ type BondWithdrawn @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type BucketBankruptcy @entity(immutable: true) {
+type BucketBankruptcy @entity(immutable: false) {
   id: Bytes!
   bucket: Bucket!          # Bucket which was bankrupted
   index: Int!              # uint256
@@ -372,7 +372,7 @@ type BucketBankruptcy @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type BucketTake @entity(immutable: true) {
+type BucketTake @entity(immutable: false) {
   id: Bytes!
   borrower: Bytes!          # address
   taker: Bytes!             # address of the taker
@@ -391,7 +391,7 @@ type BucketTake @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type BucketTakeLPAwarded @entity(immutable: true) {
+type BucketTakeLPAwarded @entity(immutable: false) {
   id: Bytes!
   taker: Bytes!                # address
   pool: Pool!                  # Pool in which the take occurred
@@ -403,7 +403,7 @@ type BucketTakeLPAwarded @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type DrawDebt @entity(immutable: true) {
+type DrawDebt @entity(immutable: false) {
   id: Bytes!
   pool: Pool!                    # Pool debt was drawn from
   borrower: Bytes!               # address
@@ -415,14 +415,14 @@ type DrawDebt @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type Flashloan @entity(immutable: true) {
+type Flashloan @entity(immutable: false) {
   id: Bytes!
   pool: Pool! 
   borrower: Bytes!    # address
   amount: BigDecimal! # uint256
 }
 
-type Kick @entity(immutable: true) {
+type Kick @entity(immutable: false) {
   id: Bytes!
   kicker: Bytes!             # address of the kicker
   pool: Pool!                # Pool in which a kick occurred
@@ -440,7 +440,7 @@ type Kick @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type LoanStamped @entity(immutable: true) {
+type LoanStamped @entity(immutable: false) {
   id: Bytes!
   pool: Pool!
   borrower: Bytes! # address
@@ -449,7 +449,7 @@ type LoanStamped @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type MoveQuoteToken @entity(immutable: true) {
+type MoveQuoteToken @entity(immutable: false) {
   id: Bytes!
   pool: Pool!                 # Pool in which quote tokens were moved
   lender: Bytes!              # address
@@ -464,7 +464,7 @@ type MoveQuoteToken @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type RemoveCollateral @entity(immutable: true) {
+type RemoveCollateral @entity(immutable: false) {
   id: Bytes!
   pool: Pool!             # Pool where collateral was removed
   bucket: Bucket!         # Bucket where collateral was removed
@@ -477,7 +477,7 @@ type RemoveCollateral @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type RemoveQuoteToken @entity(immutable: true) {
+type RemoveQuoteToken @entity(immutable: false) {
   id: Bytes!
   pool: Pool!             # Pool where deposit was removed
   bucket: Bucket!         # Bucket where deposit was removed
@@ -491,7 +491,7 @@ type RemoveQuoteToken @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type RepayDebt @entity(immutable: true) {
+type RepayDebt @entity(immutable: false) {
   id: Bytes!
   pool: Pool!                   # Pool debt was repaid to
   borrower: Bytes!              # address
@@ -504,7 +504,7 @@ type RepayDebt @entity(immutable: true) {
 }
 
 # starts a claimable reserve auction
-type ReserveAuctionKick @entity(immutable: true) {
+type ReserveAuctionKick @entity(immutable: false) {
   id: Bytes!                      # transaction.hash + transaction.from
   kicker: Bytes                   # address of the taker, null if emitted as start of event
   reserveAuction: ReserveAuction! # reserve auction in which the take is occuring
@@ -517,7 +517,7 @@ type ReserveAuctionKick @entity(immutable: true) {
 }
 
 # indicates AJNA was burned in a claimable reserve auction
-type ReserveAuctionTake @entity(immutable: true) {
+type ReserveAuctionTake @entity(immutable: false) {
   id: Bytes!                         # transaction.hash + transaction.from
   taker: Bytes                       # address of the taker, null if emitted as start of event
   reserveAuction: ReserveAuction!    # reserve auction in which the take is occuring
@@ -532,7 +532,7 @@ type ReserveAuctionTake @entity(immutable: true) {
 }
 
 # indicates rate was reset on an underutilized pool with high interest rate
-type ResetInterestRate @entity(immutable: true) {
+type ResetInterestRate @entity(immutable: false) {
   id: Bytes!
   pool: Pool!                # Pool whose interest rate was reset
   oldBorrowRate: BigDecimal! # uint256
@@ -545,7 +545,7 @@ type ResetInterestRate @entity(immutable: true) {
 }
 
 # emitted for each settle TX; one to many required before auction is settled
-type Settle @entity(immutable: true) {
+type Settle @entity(immutable: false) {
   id: Bytes!
   pool: Pool!              # Pool whose debt was settled
   liquidationAuction: LiquidationAuction! # Liquidation auction which was settled
@@ -557,7 +557,7 @@ type Settle @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type Take @entity(immutable: true) {
+type Take @entity(immutable: false) {
   id: Bytes!
   taker: Bytes!             # address of the taker
   pool: Pool!               # Pool in which the take occurred
@@ -574,7 +574,7 @@ type Take @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type TransferLP @entity(immutable: true) {
+type TransferLP @entity(immutable: false) {
   id: Bytes!
   owner: Bytes!    # address
   newOwner: Bytes! # address
@@ -585,7 +585,7 @@ type TransferLP @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type UpdateInterestRate @entity(immutable: true) {
+type UpdateInterestRate @entity(immutable: false) {
   id: Bytes!
   pool: Pool!                 # Pool whose interest rate was updated
   # interest rates    
@@ -601,7 +601,7 @@ type UpdateInterestRate @entity(immutable: true) {
   blockTimestamp: BigInt!
   transactionHash: Bytes!
 }
-type Approval @entity(immutable: true) {
+type Approval @entity(immutable: false) {
   id: Bytes!
   owner: Bytes! # address
   approved: Bytes! # address
@@ -611,7 +611,7 @@ type Approval @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type ApprovalForAll @entity(immutable: true) {
+type ApprovalForAll @entity(immutable: false) {
   id: Bytes!
   owner: Bytes! # address
   operator: Bytes! # address
@@ -621,7 +621,7 @@ type ApprovalForAll @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type MoveLiquidity @entity(immutable: true) {
+type MoveLiquidity @entity(immutable: false) {
   id: Bytes!
   lender: Bytes!   # address
   tokenId: BigInt! # uint256
@@ -634,7 +634,7 @@ type MoveLiquidity @entity(immutable: true) {
 }
 
 # PositionManager ERC-721 transfer event
-type Transfer @entity(immutable: true) {
+type Transfer @entity(immutable: false) {
   id: Bytes!
   token: Token!    # token which was transferred
   pool: Pool!
@@ -646,7 +646,7 @@ type Transfer @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type PoolCreated @entity(immutable: true) {
+type PoolCreated @entity(immutable: false) {
   id: Bytes!
   pool: Pool!           # pool which was created
   poolType: String!     # ERC20 or ERC721
@@ -660,7 +660,7 @@ type PoolCreated @entity(immutable: true) {
   # ERC721 POOL EVENTS #
   # # # # # # # # # #  #
 
-type AddCollateralNFT @entity(immutable: true) {
+type AddCollateralNFT @entity(immutable: false) {
   id: Bytes!
   pool: Pool!            # Pool to which collateral was added
   bucket: Bucket!        # Bucket to which collateral was added
@@ -673,7 +673,7 @@ type AddCollateralNFT @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type AuctionNFTSettle @entity(immutable: true) {
+type AuctionNFTSettle @entity(immutable: false) {
   id: Bytes!
   pool: Pool!             # Pool whose debt was settled
   loan: Loan!             # Loan which was settled
@@ -686,7 +686,7 @@ type AuctionNFTSettle @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type DrawDebtNFT @entity(immutable: true) {
+type DrawDebtNFT @entity(immutable: false) {
   id: Bytes!
   pool: Pool!                 # Pool from which quote was withdrawn
   borrower: Bytes! # address
@@ -698,7 +698,7 @@ type DrawDebtNFT @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type MergeOrRemoveCollateralNFT @entity(immutable: true) {
+type MergeOrRemoveCollateralNFT @entity(immutable: false) {
   id: Bytes!
   pool: Pool!            # Pool in which NFT collateral was merged or removed
   actor: Bytes! # address
@@ -713,7 +713,7 @@ type MergeOrRemoveCollateralNFT @entity(immutable: true) {
   # POSITION MANAGER ENTITIES #
   # # # # # # # # # # # # # # #
 
-type Position @entity(immutable: true) {
+type Position @entity(immutable: false) {
   id: Bytes!                # byte encoded tokenId
   tokenId: BigInt           # tokenId
   indexes: [PositionLend!]! # list of PositionLends which constitute a position
@@ -724,7 +724,7 @@ type Position @entity(immutable: true) {
 }
 
 # created to handle the seperate lpb positions for each bucket index
-type PositionLend @entity(immutable: true) {
+type PositionLend @entity(immutable: false) {
   id: Bytes! # $positionId + '|' + $bucketIndex
   bucket: Bucket! # pointer to associated Bucket entity
   bucketIndex: Int! # index of the bucket with lpb
@@ -738,7 +738,7 @@ type PositionLend @entity(immutable: true) {
   # POSITION MANAGER EVENTS #
   # # # # # # # # # # # # # #
 
-type Burn @entity(immutable: true) {
+type Burn @entity(immutable: false) {
   id: Bytes!
   lender: Bytes! # address
   tokenId: BigInt! # uint256
@@ -747,7 +747,7 @@ type Burn @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type MemorializePosition @entity(immutable: true) {
+type MemorializePosition @entity(immutable: false) {
   id: Bytes!
   pool: Pool!
   lender: Bytes!   # address
@@ -758,7 +758,7 @@ type MemorializePosition @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type Mint @entity(immutable: true) {
+type Mint @entity(immutable: false) {
   id: Bytes!
   lender: Bytes! # address
   pool: Pool!
@@ -768,7 +768,7 @@ type Mint @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type RedeemPosition @entity(immutable: true) {
+type RedeemPosition @entity(immutable: false) {
   id: Bytes!
   pool: Pool!
   lender: Bytes!   # address
@@ -783,14 +783,14 @@ type RedeemPosition @entity(immutable: true) {
   # GRANT FUND ENTITIES #
   # # # # # # # # # # # #
 
-type GrantFund @entity(immutable: true) {
+type GrantFund @entity(immutable: false) {
   id: Bytes! # address of the grant fund
   treasury: BigDecimal! # Total ajna tokens in the grant fund treasure
   distributionPeriods: [DistributionPeriod!]! # List of distribution periods
   totalDelegationRewardsClaimed: BigDecimal! # Total delegation rewards claimed across all distribution periods
 }
 
-type DistributionPeriod @entity(immutable: true) {
+type DistributionPeriod @entity(immutable: false) {
   id: Bytes! # distribution period id converted to Bytes from uint
   distributionId: BigInt! # identifies the distribution period
   startBlock: BigInt! # block number the distribution period starts
@@ -806,7 +806,7 @@ type DistributionPeriod @entity(immutable: true) {
   totalTokensDistributed: BigDecimal! # Total ajna tokens distributed to executed proposals in a distribution period
 }
 
-type Proposal @entity(immutable: true) {
+type Proposal @entity(immutable: false) {
   id: Bytes! # proposal id converted to Bytes from uint
   proposalId: BigInt! # proposal id stored in original uint format
   description: String! # proposal description hashed as part of proposalId
@@ -820,7 +820,7 @@ type Proposal @entity(immutable: true) {
   params: [ProposalParams!]! # ProposalParams
 }
 
-type ProposalParams @entity(immutable: true) {
+type ProposalParams @entity(immutable: false) {
   id: Bytes! # $proposalId + '|' + $paramIndex
   target: Bytes! # address
   value: BigInt! # uint256
@@ -829,7 +829,7 @@ type ProposalParams @entity(immutable: true) {
   tokensRequested: BigDecimal! # uint256
 }
 
-type DistributionPeriodVote @entity(immutable: true) {
+type DistributionPeriodVote @entity(immutable: false) {
   id: Bytes! # $accountId + '|'' + $distributionId
   voter: Account! # the account of the voter whose vote state in this distribution is being tracked
   distribution: DistributionPeriod! # the distribution period associated with this entity
@@ -842,7 +842,7 @@ type DistributionPeriodVote @entity(immutable: true) {
 }
 
 # 1-1 with Proposal. Multiple screeningVotes on the same proposal write to a single entity
-type ScreeningVote @entity(immutable: true) {
+type ScreeningVote @entity(immutable: false) {
   id: Bytes! # $proposalId + 'screening' + $account.id + $distributionId
   distribution: DistributionPeriod! # distribution period the vote was cast in
   voter: Account! # actor who cast votes
@@ -852,7 +852,7 @@ type ScreeningVote @entity(immutable: true) {
 }
 
 # 1-1 with Proposal. Multiple fundingVotes on the same proposal write to a single entity
-type FundingVote @entity(immutable: true) {
+type FundingVote @entity(immutable: false) {
   id: Bytes! # $proposalId + 'funding' + $account.id + $distributionId
   distribution: DistributionPeriod! # distribution period the vote was cast in
   voter: Account! # actor who cast votes
@@ -862,7 +862,7 @@ type FundingVote @entity(immutable: true) {
   votesCast: [VoteCast!]! # array of voteCast entities created for each fundingVote on this proposal
 }
 
-type FundedSlate @entity(immutable: true) {
+type FundedSlate @entity(immutable: false) {
   id: Bytes! # bytes32 hash of slate proposalIds
   distribution: DistributionPeriod! # distribution period the vote was cast in
   proposals: [Proposal!]! # uint256[] list of proposalIds
@@ -876,7 +876,7 @@ type FundedSlate @entity(immutable: true) {
   # # # # # # # # # # #
 
 
-type DelegateRewardClaimed @entity(immutable: true) {
+type DelegateRewardClaimed @entity(immutable: false) {
   id: Bytes!
   delegateeAddress_: Bytes! # address
   distribution: DistributionPeriod! # distribution period the rewards were claimed in
@@ -886,7 +886,7 @@ type DelegateRewardClaimed @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type FundTreasury @entity(immutable: true) {
+type FundTreasury @entity(immutable: false) {
   id: Bytes!
   amount: BigInt! # uint256
   treasuryBalance: BigDecimal! # uint256
@@ -895,7 +895,7 @@ type FundTreasury @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type FundedSlateUpdated @entity(immutable: true) {
+type FundedSlateUpdated @entity(immutable: false) {
   id: Bytes!
   distributionId_: BigInt! # uint256
   fundedSlateHash_: Bytes! # bytes32
@@ -904,7 +904,7 @@ type FundedSlateUpdated @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type ProposalCreated @entity(immutable: true) {
+type ProposalCreated @entity(immutable: false) {
   id: Bytes!
   proposal: Proposal!
   proposer: Bytes! # address
@@ -920,7 +920,7 @@ type ProposalCreated @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type ProposalExecuted @entity(immutable: true) {
+type ProposalExecuted @entity(immutable: false) {
   id: Bytes!
   proposalId: BigInt! # uint256
   blockNumber: BigInt!
@@ -928,7 +928,7 @@ type ProposalExecuted @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type DistributionPeriodStarted @entity(immutable: true) {
+type DistributionPeriodStarted @entity(immutable: false) {
   id: Bytes!
   distribution: DistributionPeriod! # The newly started distribution period
   startBlock: BigInt! # uint256
@@ -938,7 +938,7 @@ type DistributionPeriodStarted @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type VoteCast @entity(immutable: true) {
+type VoteCast @entity(immutable: false) {
   id: Bytes!
   voter: Bytes! # address # TODO: should be Account
   proposalId: BigInt! # uint256
@@ -954,7 +954,7 @@ type VoteCast @entity(immutable: true) {
   # AJNA TOKEN EVENTS #
   # # # # # # # # # # #
 
-type DelegateChanged @entity(immutable: true) {
+type DelegateChanged @entity(immutable: false) {
   id: Bytes!
   delegator: Bytes! # address
   fromDelegate: Bytes! # address
@@ -964,7 +964,7 @@ type DelegateChanged @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
-type DelegateVotesChanged @entity(immutable: true) {
+type DelegateVotesChanged @entity(immutable: false) {
   id: Bytes!
   delegate: Bytes! # address
   previousBalance: BigDecimal! # uint256
@@ -979,7 +979,7 @@ type DelegateVotesChanged @entity(immutable: true) {
   # BURN WRAPPER EVENTS #
   # # # # # # # # # # # #
 
-type BurnWrap @entity(immutable: true) {
+type BurnWrap @entity(immutable: false) {
   id: Bytes!
   wrapper: Bytes!     # address
   account: Account    # null if does not already exist
