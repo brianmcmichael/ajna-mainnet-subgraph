@@ -1,14 +1,17 @@
+specVersion: 0.0.5
+schema:
+  file: schema.graphql
 dataSources:
   - kind: ethereum
+    name: PositionManager
+    source:
+      abi: PositionManager
+      address: "0x87B0F458d8F1ACD28A83A748bFFbE24bD6B701B1"
+      startBlock: 17913208
     mapping:
-      abis:
-        - file: PositionManager/QmQ1Gsmp6ZJM89sPjtp84C1VJG1fEv8grS4koG7jdZLouM
-          name: PositionManager
-        - file: PositionManager/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
-          name: ERC721
-        - file: PositionManager/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
-          name: PoolInfoUtils
+      kind: ethereum/events
       apiVersion: 0.0.7
+      language: wasm/assemblyscript
       entities:
         - Approval
         - ApprovalForAll
@@ -18,6 +21,13 @@ dataSources:
         - MoveLiquidity
         - RedeemPosition
         - Transfer
+      abis:
+        - name: PositionManager
+          file: PositionManager/abis/PositionManager.json
+        - name: ERC721
+          file: PositionManager/abis/ERC721.json
+        - name: PoolInfoUtils
+          file: PositionManager/abis/PoolInfoUtils.json
       eventHandlers:
         - event: Approval(indexed address,indexed address,indexed uint256)
           handler: handleApproval
@@ -36,76 +46,73 @@ dataSources:
         - event: Transfer(indexed address,indexed address,indexed uint256)
           handler: handleTransfer
       file: PositionManager/PositionManager.wasm
-      kind: ethereum/events
-      language: wasm
-    name: PositionManager
     network: mainnet
-    source:
-      abi: PositionManager
-      address: "0x87B0F458d8F1ACD28A83A748bFFbE24bD6B701B1"
-      startBlock: 17913208
   - kind: ethereum
-    mapping:
-      abis:
-        - file: ERC20PoolFactory/QmR3AjYRZ4A3NquLWgBU53YVMhQDYn2JYYpkA3AM1RXiUi
-          name: ERC20PoolFactory
-        - file: ERC20PoolFactory/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
-          name: ERC20Pool
-        - file: ERC20PoolFactory/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
-          name: ERC20
-        - file: ERC20PoolFactory/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
-          name: PoolInfoUtils
-        - file: ERC20PoolFactory/QmeeSKavrwiGsKShWPwCwWRmhXKVRsoYJiin8XTXu9DCmG
-          name: DSToken
-      apiVersion: 0.0.7
-      entities:
-        - PoolCreated
-      eventHandlers:
-        - event: PoolCreated(address,bytes32)
-          handler: handlePoolCreated
-      file: ERC20PoolFactory/ERC20PoolFactory.wasm
-      kind: ethereum/events
-      language: wasm
     name: ERC20PoolFactory
-    network: mainnet
     source:
       abi: ERC20PoolFactory
       address: "0x6146DD43C5622bB6D12A5240ab9CF4de14eDC625"
       startBlock: 17913208
-  - kind: ethereum
     mapping:
-      abis:
-        - file: ERC721PoolFactory/Qmaox8UMoXSwrnpE8qNKendezpoRQDYSnZezzpbfxfJBkn
-          name: ERC721PoolFactory
-        - file: ERC721PoolFactory/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
-          name: ERC721Pool
-        - file: ERC721PoolFactory/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
-          name: ERC20
-        - file: ERC721PoolFactory/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
-          name: ERC721
-        - file: ERC721PoolFactory/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
-          name: PoolInfoUtils
+      kind: ethereum/events
       apiVersion: 0.0.7
+      language: wasm/assemblyscript
       entities:
         - PoolCreated
+      abis:
+        - name: ERC20PoolFactory
+          file: ERC20PoolFactory/abis/ERC20PoolFactory.json
+        - name: ERC20Pool
+          file: ERC20PoolFactory/abis/ERC20Pool.json
+        - name: ERC20
+          file: ERC20PoolFactory/abis/ERC20.json
+        - name: PoolInfoUtils
+          file: ERC20PoolFactory/abis/PoolInfoUtils.json
+        - name: DSToken
+          file: ERC20PoolFactory/abis/DSToken.json
       eventHandlers:
         - event: PoolCreated(address,bytes32)
           handler: handlePoolCreated
-      file: ERC721PoolFactory/ERC721PoolFactory.wasm
-      kind: ethereum/events
-      language: wasm
-    name: ERC721PoolFactory
+      file: ERC20PoolFactory/ERC20PoolFactory.wasm
     network: mainnet
+  - kind: ethereum
+    name: ERC721PoolFactory
     source:
       abi: ERC721PoolFactory
       address: "0x27461199d3b7381De66a85D685828E967E35AF4c"
       startBlock: 17913208
-  - kind: ethereum
     mapping:
-      abis:
-        - file: GrantFund/QmW4QosrGHt5eJ6QdXaYrurfjWTdCCEYSAoxqE6BGAHPA3
-          name: GrantFund
+      kind: ethereum/events
       apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - PoolCreated
+      abis:
+        - name: ERC721PoolFactory
+          file: ERC721PoolFactory/abis/ERC721PoolFactory.json
+        - name: ERC721Pool
+          file: ERC721PoolFactory/abis/ERC721Pool.json
+        - name: ERC20
+          file: ERC721PoolFactory/abis/ERC20.json
+        - name: ERC721
+          file: ERC721PoolFactory/abis/ERC721.json
+        - name: PoolInfoUtils
+          file: ERC721PoolFactory/abis/PoolInfoUtils.json
+      eventHandlers:
+        - event: PoolCreated(address,bytes32)
+          handler: handlePoolCreated
+      file: ERC721PoolFactory/ERC721PoolFactory.wasm
+    network: mainnet
+  - kind: ethereum
+    name: GrantFund
+    source:
+      abi: GrantFund
+      address: "0x74d5b005ca64a5C9EE3611Bdc6F6C02D93C84b2f"
+      startBlock: 17913208
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
       entities:
         - DelegateRewardClaimed
         - FundTreasury
@@ -114,6 +121,9 @@ dataSources:
         - ProposalExecuted
         - DistributionPeriodStarted
         - VoteCast
+      abis:
+        - name: GrantFund
+          file: GrantFund/abis/GrantFund.json
       eventHandlers:
         - event: DelegateRewardClaimed(indexed address,indexed uint256,uint256)
           handler: handleDelegateRewardClaimed
@@ -130,75 +140,59 @@ dataSources:
         - event: VoteCast(indexed address,uint256,uint8,uint256,string)
           handler: handleVoteCast
       file: GrantFund/GrantFund.wasm
-      kind: ethereum/events
-      language: wasm
-    name: GrantFund
     network: mainnet
-    source:
-      abi: GrantFund
-      address: "0x74d5b005ca64a5C9EE3611Bdc6F6C02D93C84b2f"
-      startBlock: 17913208
   - kind: ethereum
-    mapping:
-      abis:
-        - file: AjnaToken/QmWbxSyHBvJKiphUriPBESnrzpVAMEPbrTFmoqRByszGy9
-          name: AjnaToken
-      apiVersion: 0.0.7
-      entities:
-        - DelegateChanged
-        - DelegateVotesChanged
-      eventHandlers:
-        - event: DelegateChanged(indexed address,indexed address,indexed address)
-          handler: handleDelegateChanged
-        - event: DelegateVotesChanged(indexed address,uint256,uint256)
-          handler: handleDelegateVotesChanged
-      file: AjnaToken/AjnaToken.wasm
-      kind: ethereum/events
-      language: wasm
     name: AjnaToken
     network: mainnet
     source:
       abi: AjnaToken
       address: "0x9a96ec9B57Fb64FbC60B423d1f4da7691Bd35079"
       startBlock: 15478977
-  - kind: ethereum
     mapping:
-      abis:
-        - file: BurnWrappedAjna/QmcAjppxFpJa6ww1hJjRfxuHeYyMShzJZQohswP1RoMZmP
-          name: BurnWrappedAjna
-      apiVersion: 0.0.7
-      entities:
-        - BurnWrap
-      eventHandlers:
-        - event: Transfer(indexed address,indexed address,uint256)
-          handler: handleTransfer
-      file: BurnWrappedAjna/BurnWrappedAjna.wasm
       kind: ethereum/events
-      language: wasm
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - DelegateChanged
+        - DelegateVotesChanged
+      abis:
+        - name: AjnaToken
+          file: AjnaToken/abis/AjnaToken.json
+      eventHandlers:
+        - event: DelegateChanged(indexed address,indexed address,indexed address)
+          handler: handleDelegateChanged
+        - event: DelegateVotesChanged(indexed address,uint256,uint256)
+          handler: handleDelegateVotesChanged
+      file: AjnaToken/AjnaToken.wasm
+  - kind: ethereum
     name: BurnWrappedAjna
     network: mainnet
     source:
       abi: BurnWrappedAjna
       address: "0x936Ab482d6bd111910a42849D3A51Ff80BB0A711"
       startBlock: 15478977
-schema:
-  file: QmcELd6HhHvif9pvVEhoAfLiEo69NcjfKUQXHRzkWxuDCC
-specVersion: 0.0.5
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - BurnWrap
+      abis:
+        - name: BurnWrappedAjna
+          file: BurnWrappedAjna/abis/BurnWrappedAjna.json
+      eventHandlers:
+        - event: Transfer(indexed address,indexed address,uint256)
+          handler: handleTransfer
+      file: BurnWrappedAjna/BurnWrappedAjna.wasm
 templates:
   - kind: ethereum
+    name: ERC20Pool
+    source:
+      abi: ERC20Pool
     mapping:
-      abis:
-        - file: ERC20Pool/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
-          name: ERC20
-        - file: ERC20Pool/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
-          name: ERC721
-        - file: ERC20Pool/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
-          name: ERC20Pool
-        - file: ERC20Pool/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
-          name: PoolInfoUtils
-        - file: ERC20Pool/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
-          name: PoolInfoUtilsMulticall
+      kind: ethereum/events
       apiVersion: 0.0.7
+      language: wasm/assemblyscript
       entities:
         - AddCollateral
         - AddQuoteToken
@@ -226,6 +220,17 @@ templates:
         - Take
         - TransferLP
         - UpdateInterestRate
+      abis:
+        - name: ERC20
+          file: ERC20Pool/abis/ERC20.json
+        - name: ERC721
+          file: ERC20Pool/abis/ERC721.json
+        - name: ERC20Pool
+          file: ERC20Pool/abis/ERC20Pool.json
+        - name: PoolInfoUtils
+          file: ERC20Pool/abis/PoolInfoUtils.json
+        - name: PoolInfoUtilsMulticall
+          file: ERC20Pool/abis/PoolInfoUtilsMulticall.json
       eventHandlers:
         - event: AddCollateral(indexed address,indexed uint256,uint256,uint256)
           handler: handleAddCollateral
@@ -283,28 +288,15 @@ templates:
         - event: UpdateInterestRate(uint256,uint256)
           handler: handleUpdateInterestRate
       file: templates/ERC20Pool/ERC20Pool.wasm
-      kind: ethereum/events
-      language: wasm
-    name: ERC20Pool
     network: mainnet
-    source:
-      abi: ERC20Pool
   - kind: ethereum
+    name: ERC721Pool
+    source:
+      abi: ERC721Pool
     mapping:
-      abis:
-        - file: ERC721Pool/QmZnFNAiTcDvBZH2LqWbtxQ3yJcGHAxPBmfbUwDEpjWwaL
-          name: ERC20
-        - file: ERC721Pool/QmPq3wCVrYfsYXXx4PXkj795aoGfwvt2wRikrrm7HWwB1u
-          name: ERC721
-        - file: ERC721Pool/QmbKwNbvHfYQecTE5Gd2nJeZmVS8n8PzriTaZhcxw2MVB2
-          name: ERC20Pool
-        - file: ERC721Pool/QmV2JoHQH76PrT669JkZViKbdYsv5JWrzUUt6uNZEFWGN4
-          name: ERC721Pool
-        - file: ERC721Pool/QmYNqBba2tBvhR3Wbg8hwYrw6Z4ukum27SHePPpVkLVygy
-          name: PoolInfoUtils
-        - file: ERC721Pool/QmXMjh2nav5QnFoZmHF54j4UM3QM3aCLECKpShiXEYZJSr
-          name: PoolInfoUtilsMulticall
+      kind: ethereum/events
       apiVersion: 0.0.7
+      language: wasm/assemblyscript
       entities:
         - AddCollateralNFT
         - AddQuoteToken
@@ -333,6 +325,19 @@ templates:
         - Take
         - TransferLP
         - UpdateInterestRate
+      abis:
+        - name: ERC20
+          file: ERC721Pool/abis/ERC20.json
+        - name: ERC721
+          file: ERC721Pool/abis/ERC721.json
+        - name: ERC20Pool
+          file: ERC721Pool/abis/ERC20Pool.json
+        - name: ERC721Pool
+          file: ERC721Pool/abis/ERC721Pool.json
+        - name: PoolInfoUtils
+          file: ERC721Pool/abis/PoolInfoUtils.json
+        - name: PoolInfoUtilsMulticall
+          file: ERC721Pool/abis/PoolInfoUtilsMulticall.json
       eventHandlers:
         - event: AddCollateralNFT(indexed address,indexed uint256,uint256[],uint256)
           handler: handleAddCollateralNFT
@@ -392,9 +397,4 @@ templates:
         - event: UpdateInterestRate(uint256,uint256)
           handler: handleUpdateInterestRate
       file: templates/ERC721Pool/ERC721Pool.wasm
-      kind: ethereum/events
-      language: wasm
-    name: ERC721Pool
     network: mainnet
-    source:
-      abi: ERC721Pool

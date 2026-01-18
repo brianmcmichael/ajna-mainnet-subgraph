@@ -5,16 +5,14 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "codegen": "graph codegen subgraph.local.yaml",
-    "build": "graph build subgraph.local.yaml",
-    "postinstall": "bash scripts/apply-graph-cli-patch.sh"
+    "codegen": "graph codegen",
+    "build": "graph build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devDependencies": {
-    "@graphprotocol/graph-cli": "^0.98.1",
-    "@graphprotocol/graph-ts": "^0.38.2",
-    "assemblyscript": "^0.28.9"
+  "dependencies": {
+    "@graphprotocol/graph-cli": "0.56",
+    "@graphprotocol/graph-ts": ">=0.29.1"
   }
 }

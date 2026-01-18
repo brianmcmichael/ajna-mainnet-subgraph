@@ -7,7 +7,7 @@ import {
   Entity,
   Bytes,
   Address,
-  BigInt,
+  BigInt
 } from "@graphprotocol/graph-ts";
 
 export class Approval extends ethereum.Event {
@@ -260,7 +260,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.call(
       "DOMAIN_SEPARATOR",
       "DOMAIN_SEPARATOR():(bytes32)",
-      [],
+      []
     );
 
     return result[0].toBytes();
@@ -270,7 +270,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.tryCall(
       "DOMAIN_SEPARATOR",
       "DOMAIN_SEPARATOR():(bytes32)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -283,7 +283,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.call(
       "PERMIT_TYPEHASH",
       "PERMIT_TYPEHASH():(bytes32)",
-      [],
+      []
     );
 
     return result[0].toBytes();
@@ -293,7 +293,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.tryCall(
       "PERMIT_TYPEHASH",
       "PERMIT_TYPEHASH():(bytes32)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -304,7 +304,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   balanceOf(owner: Address): BigInt {
     let result = super.call("balanceOf", "balanceOf(address):(uint256)", [
-      ethereum.Value.fromAddress(owner),
+      ethereum.Value.fromAddress(owner)
     ]);
 
     return result[0].toBigInt();
@@ -312,7 +312,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_balanceOf(owner: Address): ethereum.CallResult<BigInt> {
     let result = super.tryCall("balanceOf", "balanceOf(address):(uint256)", [
-      ethereum.Value.fromAddress(owner),
+      ethereum.Value.fromAddress(owner)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -323,7 +323,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   getApproved(tokenId: BigInt): Address {
     let result = super.call("getApproved", "getApproved(uint256):(address)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId),
+      ethereum.Value.fromUnsignedBigInt(tokenId)
     ]);
 
     return result[0].toAddress();
@@ -333,7 +333,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.tryCall(
       "getApproved",
       "getApproved(uint256):(address)",
-      [ethereum.Value.fromUnsignedBigInt(tokenId)],
+      [ethereum.Value.fromUnsignedBigInt(tokenId)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -345,7 +345,7 @@ export class PositionManager extends ethereum.SmartContract {
   getLP(tokenId_: BigInt, index_: BigInt): BigInt {
     let result = super.call("getLP", "getLP(uint256,uint256):(uint256)", [
       ethereum.Value.fromUnsignedBigInt(tokenId_),
-      ethereum.Value.fromUnsignedBigInt(index_),
+      ethereum.Value.fromUnsignedBigInt(index_)
     ]);
 
     return result[0].toBigInt();
@@ -354,7 +354,7 @@ export class PositionManager extends ethereum.SmartContract {
   try_getLP(tokenId_: BigInt, index_: BigInt): ethereum.CallResult<BigInt> {
     let result = super.tryCall("getLP", "getLP(uint256,uint256):(uint256)", [
       ethereum.Value.fromUnsignedBigInt(tokenId_),
-      ethereum.Value.fromUnsignedBigInt(index_),
+      ethereum.Value.fromUnsignedBigInt(index_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -367,7 +367,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.call(
       "getPositionIndexes",
       "getPositionIndexes(uint256):(uint256[])",
-      [ethereum.Value.fromUnsignedBigInt(tokenId_)],
+      [ethereum.Value.fromUnsignedBigInt(tokenId_)]
     );
 
     return result[0].toBigIntArray();
@@ -377,7 +377,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.tryCall(
       "getPositionIndexes",
       "getPositionIndexes(uint256):(uint256[])",
-      [ethereum.Value.fromUnsignedBigInt(tokenId_)],
+      [ethereum.Value.fromUnsignedBigInt(tokenId_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -390,19 +390,19 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.call(
       "getPositionIndexesFiltered",
       "getPositionIndexesFiltered(uint256):(uint256[])",
-      [ethereum.Value.fromUnsignedBigInt(tokenId_)],
+      [ethereum.Value.fromUnsignedBigInt(tokenId_)]
     );
 
     return result[0].toBigIntArray();
   }
 
   try_getPositionIndexesFiltered(
-    tokenId_: BigInt,
+    tokenId_: BigInt
   ): ethereum.CallResult<Array<BigInt>> {
     let result = super.tryCall(
       "getPositionIndexesFiltered",
       "getPositionIndexesFiltered(uint256):(uint256[])",
-      [ethereum.Value.fromUnsignedBigInt(tokenId_)],
+      [ethereum.Value.fromUnsignedBigInt(tokenId_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -413,34 +413,34 @@ export class PositionManager extends ethereum.SmartContract {
 
   getPositionInfo(
     tokenId_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): PositionManager__getPositionInfoResult {
     let result = super.call(
       "getPositionInfo",
       "getPositionInfo(uint256,uint256):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(tokenId_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return new PositionManager__getPositionInfoResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
   try_getPositionInfo(
     tokenId_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<PositionManager__getPositionInfoResult> {
     let result = super.tryCall(
       "getPositionInfo",
       "getPositionInfo(uint256,uint256):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(tokenId_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -449,8 +449,8 @@ export class PositionManager extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(
       new PositionManager__getPositionInfoResult(
         value[0].toBigInt(),
-        value[1].toBigInt(),
-      ),
+        value[1].toBigInt()
+      )
     );
   }
 
@@ -460,8 +460,8 @@ export class PositionManager extends ethereum.SmartContract {
       "isAjnaPool(address,bytes32):(bool)",
       [
         ethereum.Value.fromAddress(pool_),
-        ethereum.Value.fromFixedBytes(subsetHash_),
-      ],
+        ethereum.Value.fromFixedBytes(subsetHash_)
+      ]
     );
 
     return result[0].toBoolean();
@@ -469,15 +469,15 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_isAjnaPool(
     pool_: Address,
-    subsetHash_: Bytes,
+    subsetHash_: Bytes
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "isAjnaPool",
       "isAjnaPool(address,bytes32):(bool)",
       [
         ethereum.Value.fromAddress(pool_),
-        ethereum.Value.fromFixedBytes(subsetHash_),
-      ],
+        ethereum.Value.fromFixedBytes(subsetHash_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -490,7 +490,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.call(
       "isApprovedForAll",
       "isApprovedForAll(address,address):(bool)",
-      [ethereum.Value.fromAddress(owner), ethereum.Value.fromAddress(operator)],
+      [ethereum.Value.fromAddress(owner), ethereum.Value.fromAddress(operator)]
     );
 
     return result[0].toBoolean();
@@ -498,12 +498,12 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_isApprovedForAll(
     owner: Address,
-    operator: Address,
+    operator: Address
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "isApprovedForAll",
       "isApprovedForAll(address,address):(bool)",
-      [ethereum.Value.fromAddress(owner), ethereum.Value.fromAddress(operator)],
+      [ethereum.Value.fromAddress(owner), ethereum.Value.fromAddress(operator)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -518,8 +518,8 @@ export class PositionManager extends ethereum.SmartContract {
       "isIndexInPosition(uint256,uint256):(bool)",
       [
         ethereum.Value.fromUnsignedBigInt(tokenId_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return result[0].toBoolean();
@@ -527,15 +527,15 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_isIndexInPosition(
     tokenId_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "isIndexInPosition",
       "isIndexInPosition(uint256,uint256):(bool)",
       [
         ethereum.Value.fromUnsignedBigInt(tokenId_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -550,8 +550,8 @@ export class PositionManager extends ethereum.SmartContract {
       "isPositionBucketBankrupt(uint256,uint256):(bool)",
       [
         ethereum.Value.fromUnsignedBigInt(tokenId_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return result[0].toBoolean();
@@ -559,15 +559,15 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_isPositionBucketBankrupt(
     tokenId_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "isPositionBucketBankrupt",
       "isPositionBucketBankrupt(uint256,uint256):(bool)",
       [
         ethereum.Value.fromUnsignedBigInt(tokenId_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -580,7 +580,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.call("mint", "mint(address,address,bytes32):(uint256)", [
       ethereum.Value.fromAddress(pool_),
       ethereum.Value.fromAddress(recipient_),
-      ethereum.Value.fromFixedBytes(poolSubsetHash_),
+      ethereum.Value.fromFixedBytes(poolSubsetHash_)
     ]);
 
     return result[0].toBigInt();
@@ -589,7 +589,7 @@ export class PositionManager extends ethereum.SmartContract {
   try_mint(
     pool_: Address,
     recipient_: Address,
-    poolSubsetHash_: Bytes,
+    poolSubsetHash_: Bytes
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "mint",
@@ -597,8 +597,8 @@ export class PositionManager extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(pool_),
         ethereum.Value.fromAddress(recipient_),
-        ethereum.Value.fromFixedBytes(poolSubsetHash_),
-      ],
+        ethereum.Value.fromFixedBytes(poolSubsetHash_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -609,7 +609,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   multicall(data: Array<Bytes>): Array<Bytes> {
     let result = super.call("multicall", "multicall(bytes[]):(bytes[])", [
-      ethereum.Value.fromBytesArray(data),
+      ethereum.Value.fromBytesArray(data)
     ]);
 
     return result[0].toBytesArray();
@@ -617,7 +617,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_multicall(data: Array<Bytes>): ethereum.CallResult<Array<Bytes>> {
     let result = super.tryCall("multicall", "multicall(bytes[]):(bytes[])", [
-      ethereum.Value.fromBytesArray(data),
+      ethereum.Value.fromBytesArray(data)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -643,7 +643,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   nonces(tokenId_: BigInt): BigInt {
     let result = super.call("nonces", "nonces(uint256):(uint256)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId_),
+      ethereum.Value.fromUnsignedBigInt(tokenId_)
     ]);
 
     return result[0].toBigInt();
@@ -651,7 +651,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_nonces(tokenId_: BigInt): ethereum.CallResult<BigInt> {
     let result = super.tryCall("nonces", "nonces(uint256):(uint256)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId_),
+      ethereum.Value.fromUnsignedBigInt(tokenId_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -662,7 +662,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   ownerOf(tokenId: BigInt): Address {
     let result = super.call("ownerOf", "ownerOf(uint256):(address)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId),
+      ethereum.Value.fromUnsignedBigInt(tokenId)
     ]);
 
     return result[0].toAddress();
@@ -670,7 +670,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_ownerOf(tokenId: BigInt): ethereum.CallResult<Address> {
     let result = super.tryCall("ownerOf", "ownerOf(uint256):(address)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId),
+      ethereum.Value.fromUnsignedBigInt(tokenId)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -681,7 +681,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   poolKey(tokenId_: BigInt): Address {
     let result = super.call("poolKey", "poolKey(uint256):(address)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId_),
+      ethereum.Value.fromUnsignedBigInt(tokenId_)
     ]);
 
     return result[0].toAddress();
@@ -689,7 +689,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_poolKey(tokenId_: BigInt): ethereum.CallResult<Address> {
     let result = super.tryCall("poolKey", "poolKey(uint256):(address)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId_),
+      ethereum.Value.fromUnsignedBigInt(tokenId_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -702,7 +702,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.call(
       "supportsInterface",
       "supportsInterface(bytes4):(bool)",
-      [ethereum.Value.fromFixedBytes(interfaceId)],
+      [ethereum.Value.fromFixedBytes(interfaceId)]
     );
 
     return result[0].toBoolean();
@@ -712,7 +712,7 @@ export class PositionManager extends ethereum.SmartContract {
     let result = super.tryCall(
       "supportsInterface",
       "supportsInterface(bytes4):(bool)",
-      [ethereum.Value.fromFixedBytes(interfaceId)],
+      [ethereum.Value.fromFixedBytes(interfaceId)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -738,7 +738,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   tokenURI(tokenId_: BigInt): string {
     let result = super.call("tokenURI", "tokenURI(uint256):(string)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId_),
+      ethereum.Value.fromUnsignedBigInt(tokenId_)
     ]);
 
     return result[0].toString();
@@ -746,7 +746,7 @@ export class PositionManager extends ethereum.SmartContract {
 
   try_tokenURI(tokenId_: BigInt): ethereum.CallResult<string> {
     let result = super.tryCall("tokenURI", "tokenURI(uint256):(string)", [
-      ethereum.Value.fromUnsignedBigInt(tokenId_),
+      ethereum.Value.fromUnsignedBigInt(tokenId_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();

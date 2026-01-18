@@ -8,8 +8,7 @@ import {
   store,
   Bytes,
   BigInt,
-  BigDecimal,
-  Int8,
+  BigDecimal
 } from "@graphprotocol/graph-ts";
 
 export class Token extends Entity {
@@ -24,7 +23,7 @@ export class Token extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Token must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Token must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Token", id.toBytes().toHexString(), this);
     }
@@ -32,7 +31,7 @@ export class Token extends Entity {
 
   static loadInBlock(id: Bytes): Token | null {
     return changetype<Token | null>(
-      store.get_in_block("Token", id.toHexString()),
+      store.get_in_block("Token", id.toHexString())
     );
   }
 
@@ -174,7 +173,7 @@ export class PoolFactory extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type PoolFactory must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type PoolFactory must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("PoolFactory", id.toBytes().toHexString(), this);
     }
@@ -182,13 +181,13 @@ export class PoolFactory extends Entity {
 
   static loadInBlock(id: Bytes): PoolFactory | null {
     return changetype<PoolFactory | null>(
-      store.get_in_block("PoolFactory", id.toHexString()),
+      store.get_in_block("PoolFactory", id.toHexString())
     );
   }
 
   static load(id: Bytes): PoolFactory | null {
     return changetype<PoolFactory | null>(
-      store.get("PoolFactory", id.toHexString()),
+      store.get("PoolFactory", id.toHexString())
     );
   }
 
@@ -270,7 +269,7 @@ export class Pool extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Pool must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Pool must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Pool", id.toBytes().toHexString(), this);
     }
@@ -278,7 +277,7 @@ export class Pool extends Entity {
 
   static loadInBlock(id: Bytes): Pool | null {
     return changetype<Pool | null>(
-      store.get_in_block("Pool", id.toHexString()),
+      store.get_in_block("Pool", id.toHexString())
     );
   }
 
@@ -858,7 +857,7 @@ export class Bucket extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Bucket must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Bucket must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Bucket", id.toBytes().toHexString(), this);
     }
@@ -866,7 +865,7 @@ export class Bucket extends Entity {
 
   static loadInBlock(id: Bytes): Bucket | null {
     return changetype<Bucket | null>(
-      store.get_in_block("Bucket", id.toHexString()),
+      store.get_in_block("Bucket", id.toHexString())
     );
   }
 
@@ -1030,7 +1029,7 @@ export class Lend extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Lend must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Lend must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Lend", id.toBytes().toHexString(), this);
     }
@@ -1038,7 +1037,7 @@ export class Lend extends Entity {
 
   static loadInBlock(id: Bytes): Lend | null {
     return changetype<Lend | null>(
-      store.get_in_block("Lend", id.toHexString()),
+      store.get_in_block("Lend", id.toHexString())
     );
   }
 
@@ -1176,7 +1175,7 @@ export class Loan extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Loan must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Loan must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Loan", id.toBytes().toHexString(), this);
     }
@@ -1184,7 +1183,7 @@ export class Loan extends Entity {
 
   static loadInBlock(id: Bytes): Loan | null {
     return changetype<Loan | null>(
-      store.get_in_block("Loan", id.toHexString()),
+      store.get_in_block("Loan", id.toHexString())
     );
   }
 
@@ -1352,7 +1351,7 @@ export class Account extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Account must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Account must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Account", id.toBytes().toHexString(), this);
     }
@@ -1360,7 +1359,7 @@ export class Account extends Entity {
 
   static loadInBlock(id: Bytes): Account | null {
     return changetype<Account | null>(
-      store.get_in_block("Account", id.toHexString()),
+      store.get_in_block("Account", id.toHexString())
     );
   }
 
@@ -1606,7 +1605,7 @@ export class LiquidationAuction extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type LiquidationAuction must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type LiquidationAuction must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("LiquidationAuction", id.toBytes().toHexString(), this);
     }
@@ -1614,13 +1613,13 @@ export class LiquidationAuction extends Entity {
 
   static loadInBlock(id: Bytes): LiquidationAuction | null {
     return changetype<LiquidationAuction | null>(
-      store.get_in_block("LiquidationAuction", id.toHexString()),
+      store.get_in_block("LiquidationAuction", id.toHexString())
     );
   }
 
   static load(id: Bytes): LiquidationAuction | null {
     return changetype<LiquidationAuction | null>(
-      store.get("LiquidationAuction", id.toHexString()),
+      store.get("LiquidationAuction", id.toHexString())
     );
   }
 
@@ -1944,7 +1943,7 @@ export class ReserveAuction extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ReserveAuction must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ReserveAuction must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ReserveAuction", id.toBytes().toHexString(), this);
     }
@@ -1952,13 +1951,13 @@ export class ReserveAuction extends Entity {
 
   static loadInBlock(id: Bytes): ReserveAuction | null {
     return changetype<ReserveAuction | null>(
-      store.get_in_block("ReserveAuction", id.toHexString()),
+      store.get_in_block("ReserveAuction", id.toHexString())
     );
   }
 
   static load(id: Bytes): ReserveAuction | null {
     return changetype<ReserveAuction | null>(
-      store.get("ReserveAuction", id.toHexString()),
+      store.get("ReserveAuction", id.toHexString())
     );
   }
 
@@ -2079,7 +2078,7 @@ export class LPTransferorList extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type LPTransferorList must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type LPTransferorList must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("LPTransferorList", id.toBytes().toHexString(), this);
     }
@@ -2087,13 +2086,13 @@ export class LPTransferorList extends Entity {
 
   static loadInBlock(id: Bytes): LPTransferorList | null {
     return changetype<LPTransferorList | null>(
-      store.get_in_block("LPTransferorList", id.toHexString()),
+      store.get_in_block("LPTransferorList", id.toHexString())
     );
   }
 
   static load(id: Bytes): LPTransferorList | null {
     return changetype<LPTransferorList | null>(
-      store.get("LPTransferorList", id.toHexString()),
+      store.get("LPTransferorList", id.toHexString())
     );
   }
 
@@ -2162,7 +2161,7 @@ export class LPAllowance extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type LPAllowance must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type LPAllowance must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("LPAllowance", id.toBytes().toHexString(), this);
     }
@@ -2170,13 +2169,13 @@ export class LPAllowance extends Entity {
 
   static loadInBlock(id: Bytes): LPAllowance | null {
     return changetype<LPAllowance | null>(
-      store.get_in_block("LPAllowance", id.toHexString()),
+      store.get_in_block("LPAllowance", id.toHexString())
     );
   }
 
   static load(id: Bytes): LPAllowance | null {
     return changetype<LPAllowance | null>(
-      store.get("LPAllowance", id.toHexString()),
+      store.get("LPAllowance", id.toHexString())
     );
   }
 
@@ -2232,7 +2231,7 @@ export class LPAllowanceList extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type LPAllowanceList must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type LPAllowanceList must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("LPAllowanceList", id.toBytes().toHexString(), this);
     }
@@ -2240,13 +2239,13 @@ export class LPAllowanceList extends Entity {
 
   static loadInBlock(id: Bytes): LPAllowanceList | null {
     return changetype<LPAllowanceList | null>(
-      store.get_in_block("LPAllowanceList", id.toHexString()),
+      store.get_in_block("LPAllowanceList", id.toHexString())
     );
   }
 
   static load(id: Bytes): LPAllowanceList | null {
     return changetype<LPAllowanceList | null>(
-      store.get("LPAllowanceList", id.toHexString()),
+      store.get("LPAllowanceList", id.toHexString())
     );
   }
 
@@ -2328,7 +2327,7 @@ export class AddCollateral extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type AddCollateral must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type AddCollateral must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("AddCollateral", id.toBytes().toHexString(), this);
     }
@@ -2336,13 +2335,13 @@ export class AddCollateral extends Entity {
 
   static loadInBlock(id: Bytes): AddCollateral | null {
     return changetype<AddCollateral | null>(
-      store.get_in_block("AddCollateral", id.toHexString()),
+      store.get_in_block("AddCollateral", id.toHexString())
     );
   }
 
   static load(id: Bytes): AddCollateral | null {
     return changetype<AddCollateral | null>(
-      store.get("AddCollateral", id.toHexString()),
+      store.get("AddCollateral", id.toHexString())
     );
   }
 
@@ -2489,7 +2488,7 @@ export class AddQuoteToken extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type AddQuoteToken must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type AddQuoteToken must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("AddQuoteToken", id.toBytes().toHexString(), this);
     }
@@ -2497,13 +2496,13 @@ export class AddQuoteToken extends Entity {
 
   static loadInBlock(id: Bytes): AddQuoteToken | null {
     return changetype<AddQuoteToken | null>(
-      store.get_in_block("AddQuoteToken", id.toHexString()),
+      store.get_in_block("AddQuoteToken", id.toHexString())
     );
   }
 
   static load(id: Bytes): AddQuoteToken | null {
     return changetype<AddQuoteToken | null>(
-      store.get("AddQuoteToken", id.toHexString()),
+      store.get("AddQuoteToken", id.toHexString())
     );
   }
 
@@ -2663,7 +2662,7 @@ export class AuctionSettle extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type AuctionSettle must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type AuctionSettle must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("AuctionSettle", id.toBytes().toHexString(), this);
     }
@@ -2671,13 +2670,13 @@ export class AuctionSettle extends Entity {
 
   static loadInBlock(id: Bytes): AuctionSettle | null {
     return changetype<AuctionSettle | null>(
-      store.get_in_block("AuctionSettle", id.toHexString()),
+      store.get_in_block("AuctionSettle", id.toHexString())
     );
   }
 
   static load(id: Bytes): AuctionSettle | null {
     return changetype<AuctionSettle | null>(
-      store.get("AuctionSettle", id.toHexString()),
+      store.get("AuctionSettle", id.toHexString())
     );
   }
 
@@ -2798,7 +2797,7 @@ export class BondWithdrawn extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type BondWithdrawn must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type BondWithdrawn must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("BondWithdrawn", id.toBytes().toHexString(), this);
     }
@@ -2806,13 +2805,13 @@ export class BondWithdrawn extends Entity {
 
   static loadInBlock(id: Bytes): BondWithdrawn | null {
     return changetype<BondWithdrawn | null>(
-      store.get_in_block("BondWithdrawn", id.toHexString()),
+      store.get_in_block("BondWithdrawn", id.toHexString())
     );
   }
 
   static load(id: Bytes): BondWithdrawn | null {
     return changetype<BondWithdrawn | null>(
-      store.get("BondWithdrawn", id.toHexString()),
+      store.get("BondWithdrawn", id.toHexString())
     );
   }
 
@@ -2920,7 +2919,7 @@ export class BucketBankruptcy extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type BucketBankruptcy must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type BucketBankruptcy must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("BucketBankruptcy", id.toBytes().toHexString(), this);
     }
@@ -2928,13 +2927,13 @@ export class BucketBankruptcy extends Entity {
 
   static loadInBlock(id: Bytes): BucketBankruptcy | null {
     return changetype<BucketBankruptcy | null>(
-      store.get_in_block("BucketBankruptcy", id.toHexString()),
+      store.get_in_block("BucketBankruptcy", id.toHexString())
     );
   }
 
   static load(id: Bytes): BucketBankruptcy | null {
     return changetype<BucketBankruptcy | null>(
-      store.get("BucketBankruptcy", id.toHexString()),
+      store.get("BucketBankruptcy", id.toHexString())
     );
   }
 
@@ -3055,7 +3054,7 @@ export class BucketTake extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type BucketTake must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type BucketTake must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("BucketTake", id.toBytes().toHexString(), this);
     }
@@ -3063,13 +3062,13 @@ export class BucketTake extends Entity {
 
   static loadInBlock(id: Bytes): BucketTake | null {
     return changetype<BucketTake | null>(
-      store.get_in_block("BucketTake", id.toHexString()),
+      store.get_in_block("BucketTake", id.toHexString())
     );
   }
 
   static load(id: Bytes): BucketTake | null {
     return changetype<BucketTake | null>(
-      store.get("BucketTake", id.toHexString()),
+      store.get("BucketTake", id.toHexString())
     );
   }
 
@@ -3294,7 +3293,7 @@ export class BucketTakeLPAwarded extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type BucketTakeLPAwarded must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type BucketTakeLPAwarded must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("BucketTakeLPAwarded", id.toBytes().toHexString(), this);
     }
@@ -3302,13 +3301,13 @@ export class BucketTakeLPAwarded extends Entity {
 
   static loadInBlock(id: Bytes): BucketTakeLPAwarded | null {
     return changetype<BucketTakeLPAwarded | null>(
-      store.get_in_block("BucketTakeLPAwarded", id.toHexString()),
+      store.get_in_block("BucketTakeLPAwarded", id.toHexString())
     );
   }
 
   static load(id: Bytes): BucketTakeLPAwarded | null {
     return changetype<BucketTakeLPAwarded | null>(
-      store.get("BucketTakeLPAwarded", id.toHexString()),
+      store.get("BucketTakeLPAwarded", id.toHexString())
     );
   }
 
@@ -3442,7 +3441,7 @@ export class DrawDebt extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DrawDebt must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DrawDebt must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DrawDebt", id.toBytes().toHexString(), this);
     }
@@ -3450,7 +3449,7 @@ export class DrawDebt extends Entity {
 
   static loadInBlock(id: Bytes): DrawDebt | null {
     return changetype<DrawDebt | null>(
-      store.get_in_block("DrawDebt", id.toHexString()),
+      store.get_in_block("DrawDebt", id.toHexString())
     );
   }
 
@@ -3588,7 +3587,7 @@ export class Flashloan extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Flashloan must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Flashloan must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Flashloan", id.toBytes().toHexString(), this);
     }
@@ -3596,13 +3595,13 @@ export class Flashloan extends Entity {
 
   static loadInBlock(id: Bytes): Flashloan | null {
     return changetype<Flashloan | null>(
-      store.get_in_block("Flashloan", id.toHexString()),
+      store.get_in_block("Flashloan", id.toHexString())
     );
   }
 
   static load(id: Bytes): Flashloan | null {
     return changetype<Flashloan | null>(
-      store.get("Flashloan", id.toHexString()),
+      store.get("Flashloan", id.toHexString())
     );
   }
 
@@ -3671,7 +3670,7 @@ export class Kick extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Kick must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Kick must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Kick", id.toBytes().toHexString(), this);
     }
@@ -3679,7 +3678,7 @@ export class Kick extends Entity {
 
   static loadInBlock(id: Bytes): Kick | null {
     return changetype<Kick | null>(
-      store.get_in_block("Kick", id.toHexString()),
+      store.get_in_block("Kick", id.toHexString())
     );
   }
 
@@ -3895,7 +3894,7 @@ export class LoanStamped extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type LoanStamped must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type LoanStamped must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("LoanStamped", id.toBytes().toHexString(), this);
     }
@@ -3903,13 +3902,13 @@ export class LoanStamped extends Entity {
 
   static loadInBlock(id: Bytes): LoanStamped | null {
     return changetype<LoanStamped | null>(
-      store.get_in_block("LoanStamped", id.toHexString()),
+      store.get_in_block("LoanStamped", id.toHexString())
     );
   }
 
   static load(id: Bytes): LoanStamped | null {
     return changetype<LoanStamped | null>(
-      store.get("LoanStamped", id.toHexString()),
+      store.get("LoanStamped", id.toHexString())
     );
   }
 
@@ -4004,7 +4003,7 @@ export class MoveQuoteToken extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type MoveQuoteToken must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type MoveQuoteToken must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("MoveQuoteToken", id.toBytes().toHexString(), this);
     }
@@ -4012,13 +4011,13 @@ export class MoveQuoteToken extends Entity {
 
   static loadInBlock(id: Bytes): MoveQuoteToken | null {
     return changetype<MoveQuoteToken | null>(
-      store.get_in_block("MoveQuoteToken", id.toHexString()),
+      store.get_in_block("MoveQuoteToken", id.toHexString())
     );
   }
 
   static load(id: Bytes): MoveQuoteToken | null {
     return changetype<MoveQuoteToken | null>(
-      store.get("MoveQuoteToken", id.toHexString()),
+      store.get("MoveQuoteToken", id.toHexString())
     );
   }
 
@@ -4191,7 +4190,7 @@ export class RemoveCollateral extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type RemoveCollateral must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type RemoveCollateral must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("RemoveCollateral", id.toBytes().toHexString(), this);
     }
@@ -4199,13 +4198,13 @@ export class RemoveCollateral extends Entity {
 
   static loadInBlock(id: Bytes): RemoveCollateral | null {
     return changetype<RemoveCollateral | null>(
-      store.get_in_block("RemoveCollateral", id.toHexString()),
+      store.get_in_block("RemoveCollateral", id.toHexString())
     );
   }
 
   static load(id: Bytes): RemoveCollateral | null {
     return changetype<RemoveCollateral | null>(
-      store.get("RemoveCollateral", id.toHexString()),
+      store.get("RemoveCollateral", id.toHexString())
     );
   }
 
@@ -4352,7 +4351,7 @@ export class RemoveQuoteToken extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type RemoveQuoteToken must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type RemoveQuoteToken must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("RemoveQuoteToken", id.toBytes().toHexString(), this);
     }
@@ -4360,13 +4359,13 @@ export class RemoveQuoteToken extends Entity {
 
   static loadInBlock(id: Bytes): RemoveQuoteToken | null {
     return changetype<RemoveQuoteToken | null>(
-      store.get_in_block("RemoveQuoteToken", id.toHexString()),
+      store.get_in_block("RemoveQuoteToken", id.toHexString())
     );
   }
 
   static load(id: Bytes): RemoveQuoteToken | null {
     return changetype<RemoveQuoteToken | null>(
-      store.get("RemoveQuoteToken", id.toHexString()),
+      store.get("RemoveQuoteToken", id.toHexString())
     );
   }
 
@@ -4526,7 +4525,7 @@ export class RepayDebt extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type RepayDebt must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type RepayDebt must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("RepayDebt", id.toBytes().toHexString(), this);
     }
@@ -4534,13 +4533,13 @@ export class RepayDebt extends Entity {
 
   static loadInBlock(id: Bytes): RepayDebt | null {
     return changetype<RepayDebt | null>(
-      store.get_in_block("RepayDebt", id.toHexString()),
+      store.get_in_block("RepayDebt", id.toHexString())
     );
   }
 
   static load(id: Bytes): RepayDebt | null {
     return changetype<RepayDebt | null>(
-      store.get("RepayDebt", id.toHexString()),
+      store.get("RepayDebt", id.toHexString())
     );
   }
 
@@ -4674,7 +4673,7 @@ export class ReserveAuctionKick extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ReserveAuctionKick must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ReserveAuctionKick must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ReserveAuctionKick", id.toBytes().toHexString(), this);
     }
@@ -4682,13 +4681,13 @@ export class ReserveAuctionKick extends Entity {
 
   static loadInBlock(id: Bytes): ReserveAuctionKick | null {
     return changetype<ReserveAuctionKick | null>(
-      store.get_in_block("ReserveAuctionKick", id.toHexString()),
+      store.get_in_block("ReserveAuctionKick", id.toHexString())
     );
   }
 
   static load(id: Bytes): ReserveAuctionKick | null {
     return changetype<ReserveAuctionKick | null>(
-      store.get("ReserveAuctionKick", id.toHexString()),
+      store.get("ReserveAuctionKick", id.toHexString())
     );
   }
 
@@ -4826,7 +4825,7 @@ export class ReserveAuctionTake extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ReserveAuctionTake must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ReserveAuctionTake must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ReserveAuctionTake", id.toBytes().toHexString(), this);
     }
@@ -4834,13 +4833,13 @@ export class ReserveAuctionTake extends Entity {
 
   static loadInBlock(id: Bytes): ReserveAuctionTake | null {
     return changetype<ReserveAuctionTake | null>(
-      store.get_in_block("ReserveAuctionTake", id.toHexString()),
+      store.get_in_block("ReserveAuctionTake", id.toHexString())
     );
   }
 
   static load(id: Bytes): ReserveAuctionTake | null {
     return changetype<ReserveAuctionTake | null>(
-      store.get("ReserveAuctionTake", id.toHexString()),
+      store.get("ReserveAuctionTake", id.toHexString())
     );
   }
 
@@ -5004,7 +5003,7 @@ export class ResetInterestRate extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ResetInterestRate must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ResetInterestRate must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ResetInterestRate", id.toBytes().toHexString(), this);
     }
@@ -5012,13 +5011,13 @@ export class ResetInterestRate extends Entity {
 
   static loadInBlock(id: Bytes): ResetInterestRate | null {
     return changetype<ResetInterestRate | null>(
-      store.get_in_block("ResetInterestRate", id.toHexString()),
+      store.get_in_block("ResetInterestRate", id.toHexString())
     );
   }
 
   static load(id: Bytes): ResetInterestRate | null {
     return changetype<ResetInterestRate | null>(
-      store.get("ResetInterestRate", id.toHexString()),
+      store.get("ResetInterestRate", id.toHexString())
     );
   }
 
@@ -5152,7 +5151,7 @@ export class Settle extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Settle must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Settle must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Settle", id.toBytes().toHexString(), this);
     }
@@ -5160,7 +5159,7 @@ export class Settle extends Entity {
 
   static loadInBlock(id: Bytes): Settle | null {
     return changetype<Settle | null>(
-      store.get_in_block("Settle", id.toHexString()),
+      store.get_in_block("Settle", id.toHexString())
     );
   }
 
@@ -5298,7 +5297,7 @@ export class Take extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Take must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Take must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Take", id.toBytes().toHexString(), this);
     }
@@ -5306,7 +5305,7 @@ export class Take extends Entity {
 
   static loadInBlock(id: Bytes): Take | null {
     return changetype<Take | null>(
-      store.get_in_block("Take", id.toHexString()),
+      store.get_in_block("Take", id.toHexString())
     );
   }
 
@@ -5509,7 +5508,7 @@ export class TransferLP extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type TransferLP must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type TransferLP must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("TransferLP", id.toBytes().toHexString(), this);
     }
@@ -5517,13 +5516,13 @@ export class TransferLP extends Entity {
 
   static loadInBlock(id: Bytes): TransferLP | null {
     return changetype<TransferLP | null>(
-      store.get_in_block("TransferLP", id.toHexString()),
+      store.get_in_block("TransferLP", id.toHexString())
     );
   }
 
   static load(id: Bytes): TransferLP | null {
     return changetype<TransferLP | null>(
-      store.get("TransferLP", id.toHexString()),
+      store.get("TransferLP", id.toHexString())
     );
   }
 
@@ -5644,7 +5643,7 @@ export class UpdateInterestRate extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type UpdateInterestRate must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type UpdateInterestRate must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("UpdateInterestRate", id.toBytes().toHexString(), this);
     }
@@ -5652,13 +5651,13 @@ export class UpdateInterestRate extends Entity {
 
   static loadInBlock(id: Bytes): UpdateInterestRate | null {
     return changetype<UpdateInterestRate | null>(
-      store.get_in_block("UpdateInterestRate", id.toHexString()),
+      store.get_in_block("UpdateInterestRate", id.toHexString())
     );
   }
 
   static load(id: Bytes): UpdateInterestRate | null {
     return changetype<UpdateInterestRate | null>(
-      store.get("UpdateInterestRate", id.toHexString()),
+      store.get("UpdateInterestRate", id.toHexString())
     );
   }
 
@@ -5818,7 +5817,7 @@ export class Approval extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Approval must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Approval must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Approval", id.toBytes().toHexString(), this);
     }
@@ -5826,7 +5825,7 @@ export class Approval extends Entity {
 
   static loadInBlock(id: Bytes): Approval | null {
     return changetype<Approval | null>(
-      store.get_in_block("Approval", id.toHexString()),
+      store.get_in_block("Approval", id.toHexString())
     );
   }
 
@@ -5938,7 +5937,7 @@ export class ApprovalForAll extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ApprovalForAll must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ApprovalForAll must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ApprovalForAll", id.toBytes().toHexString(), this);
     }
@@ -5946,13 +5945,13 @@ export class ApprovalForAll extends Entity {
 
   static loadInBlock(id: Bytes): ApprovalForAll | null {
     return changetype<ApprovalForAll | null>(
-      store.get_in_block("ApprovalForAll", id.toHexString()),
+      store.get_in_block("ApprovalForAll", id.toHexString())
     );
   }
 
   static load(id: Bytes): ApprovalForAll | null {
     return changetype<ApprovalForAll | null>(
-      store.get("ApprovalForAll", id.toHexString()),
+      store.get("ApprovalForAll", id.toHexString())
     );
   }
 
@@ -6060,7 +6059,7 @@ export class MoveLiquidity extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type MoveLiquidity must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type MoveLiquidity must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("MoveLiquidity", id.toBytes().toHexString(), this);
     }
@@ -6068,13 +6067,13 @@ export class MoveLiquidity extends Entity {
 
   static loadInBlock(id: Bytes): MoveLiquidity | null {
     return changetype<MoveLiquidity | null>(
-      store.get_in_block("MoveLiquidity", id.toHexString()),
+      store.get_in_block("MoveLiquidity", id.toHexString())
     );
   }
 
   static load(id: Bytes): MoveLiquidity | null {
     return changetype<MoveLiquidity | null>(
-      store.get("MoveLiquidity", id.toHexString()),
+      store.get("MoveLiquidity", id.toHexString())
     );
   }
 
@@ -6208,7 +6207,7 @@ export class Transfer extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Transfer must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Transfer must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Transfer", id.toBytes().toHexString(), this);
     }
@@ -6216,7 +6215,7 @@ export class Transfer extends Entity {
 
   static loadInBlock(id: Bytes): Transfer | null {
     return changetype<Transfer | null>(
-      store.get_in_block("Transfer", id.toHexString()),
+      store.get_in_block("Transfer", id.toHexString())
     );
   }
 
@@ -6354,7 +6353,7 @@ export class PoolCreated extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type PoolCreated must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type PoolCreated must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("PoolCreated", id.toBytes().toHexString(), this);
     }
@@ -6362,13 +6361,13 @@ export class PoolCreated extends Entity {
 
   static loadInBlock(id: Bytes): PoolCreated | null {
     return changetype<PoolCreated | null>(
-      store.get_in_block("PoolCreated", id.toHexString()),
+      store.get_in_block("PoolCreated", id.toHexString())
     );
   }
 
   static load(id: Bytes): PoolCreated | null {
     return changetype<PoolCreated | null>(
-      store.get("PoolCreated", id.toHexString()),
+      store.get("PoolCreated", id.toHexString())
     );
   }
 
@@ -6476,7 +6475,7 @@ export class AddCollateralNFT extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type AddCollateralNFT must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type AddCollateralNFT must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("AddCollateralNFT", id.toBytes().toHexString(), this);
     }
@@ -6484,13 +6483,13 @@ export class AddCollateralNFT extends Entity {
 
   static loadInBlock(id: Bytes): AddCollateralNFT | null {
     return changetype<AddCollateralNFT | null>(
-      store.get_in_block("AddCollateralNFT", id.toHexString()),
+      store.get_in_block("AddCollateralNFT", id.toHexString())
     );
   }
 
   static load(id: Bytes): AddCollateralNFT | null {
     return changetype<AddCollateralNFT | null>(
-      store.get("AddCollateralNFT", id.toHexString()),
+      store.get("AddCollateralNFT", id.toHexString())
     );
   }
 
@@ -6637,7 +6636,7 @@ export class AuctionNFTSettle extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type AuctionNFTSettle must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type AuctionNFTSettle must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("AuctionNFTSettle", id.toBytes().toHexString(), this);
     }
@@ -6645,13 +6644,13 @@ export class AuctionNFTSettle extends Entity {
 
   static loadInBlock(id: Bytes): AuctionNFTSettle | null {
     return changetype<AuctionNFTSettle | null>(
-      store.get_in_block("AuctionNFTSettle", id.toHexString()),
+      store.get_in_block("AuctionNFTSettle", id.toHexString())
     );
   }
 
   static load(id: Bytes): AuctionNFTSettle | null {
     return changetype<AuctionNFTSettle | null>(
-      store.get("AuctionNFTSettle", id.toHexString()),
+      store.get("AuctionNFTSettle", id.toHexString())
     );
   }
 
@@ -6798,7 +6797,7 @@ export class DrawDebtNFT extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DrawDebtNFT must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DrawDebtNFT must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DrawDebtNFT", id.toBytes().toHexString(), this);
     }
@@ -6806,13 +6805,13 @@ export class DrawDebtNFT extends Entity {
 
   static loadInBlock(id: Bytes): DrawDebtNFT | null {
     return changetype<DrawDebtNFT | null>(
-      store.get_in_block("DrawDebtNFT", id.toHexString()),
+      store.get_in_block("DrawDebtNFT", id.toHexString())
     );
   }
 
   static load(id: Bytes): DrawDebtNFT | null {
     return changetype<DrawDebtNFT | null>(
-      store.get("DrawDebtNFT", id.toHexString()),
+      store.get("DrawDebtNFT", id.toHexString())
     );
   }
 
@@ -6944,12 +6943,12 @@ export class MergeOrRemoveCollateralNFT extends Entity {
     let id = this.get("id");
     assert(
       id != null,
-      "Cannot save MergeOrRemoveCollateralNFT entity without an ID",
+      "Cannot save MergeOrRemoveCollateralNFT entity without an ID"
     );
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type MergeOrRemoveCollateralNFT must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type MergeOrRemoveCollateralNFT must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("MergeOrRemoveCollateralNFT", id.toBytes().toHexString(), this);
     }
@@ -6957,13 +6956,13 @@ export class MergeOrRemoveCollateralNFT extends Entity {
 
   static loadInBlock(id: Bytes): MergeOrRemoveCollateralNFT | null {
     return changetype<MergeOrRemoveCollateralNFT | null>(
-      store.get_in_block("MergeOrRemoveCollateralNFT", id.toHexString()),
+      store.get_in_block("MergeOrRemoveCollateralNFT", id.toHexString())
     );
   }
 
   static load(id: Bytes): MergeOrRemoveCollateralNFT | null {
     return changetype<MergeOrRemoveCollateralNFT | null>(
-      store.get("MergeOrRemoveCollateralNFT", id.toHexString()),
+      store.get("MergeOrRemoveCollateralNFT", id.toHexString())
     );
   }
 
@@ -7084,7 +7083,7 @@ export class Position extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Position must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Position must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Position", id.toBytes().toHexString(), this);
     }
@@ -7092,7 +7091,7 @@ export class Position extends Entity {
 
   static loadInBlock(id: Bytes): Position | null {
     return changetype<Position | null>(
-      store.get_in_block("Position", id.toHexString()),
+      store.get_in_block("Position", id.toHexString())
     );
   }
 
@@ -7208,7 +7207,7 @@ export class PositionLend extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type PositionLend must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type PositionLend must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("PositionLend", id.toBytes().toHexString(), this);
     }
@@ -7216,13 +7215,13 @@ export class PositionLend extends Entity {
 
   static loadInBlock(id: Bytes): PositionLend | null {
     return changetype<PositionLend | null>(
-      store.get_in_block("PositionLend", id.toHexString()),
+      store.get_in_block("PositionLend", id.toHexString())
     );
   }
 
   static load(id: Bytes): PositionLend | null {
     return changetype<PositionLend | null>(
-      store.get("PositionLend", id.toHexString()),
+      store.get("PositionLend", id.toHexString())
     );
   }
 
@@ -7330,7 +7329,7 @@ export class Burn extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Burn must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Burn must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Burn", id.toBytes().toHexString(), this);
     }
@@ -7338,7 +7337,7 @@ export class Burn extends Entity {
 
   static loadInBlock(id: Bytes): Burn | null {
     return changetype<Burn | null>(
-      store.get_in_block("Burn", id.toHexString()),
+      store.get_in_block("Burn", id.toHexString())
     );
   }
 
@@ -7437,7 +7436,7 @@ export class MemorializePosition extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type MemorializePosition must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type MemorializePosition must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("MemorializePosition", id.toBytes().toHexString(), this);
     }
@@ -7445,13 +7444,13 @@ export class MemorializePosition extends Entity {
 
   static loadInBlock(id: Bytes): MemorializePosition | null {
     return changetype<MemorializePosition | null>(
-      store.get_in_block("MemorializePosition", id.toHexString()),
+      store.get_in_block("MemorializePosition", id.toHexString())
     );
   }
 
   static load(id: Bytes): MemorializePosition | null {
     return changetype<MemorializePosition | null>(
-      store.get("MemorializePosition", id.toHexString()),
+      store.get("MemorializePosition", id.toHexString())
     );
   }
 
@@ -7572,7 +7571,7 @@ export class Mint extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Mint must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Mint must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Mint", id.toBytes().toHexString(), this);
     }
@@ -7580,7 +7579,7 @@ export class Mint extends Entity {
 
   static loadInBlock(id: Bytes): Mint | null {
     return changetype<Mint | null>(
-      store.get_in_block("Mint", id.toHexString()),
+      store.get_in_block("Mint", id.toHexString())
     );
   }
 
@@ -7692,7 +7691,7 @@ export class RedeemPosition extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type RedeemPosition must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type RedeemPosition must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("RedeemPosition", id.toBytes().toHexString(), this);
     }
@@ -7700,13 +7699,13 @@ export class RedeemPosition extends Entity {
 
   static loadInBlock(id: Bytes): RedeemPosition | null {
     return changetype<RedeemPosition | null>(
-      store.get_in_block("RedeemPosition", id.toHexString()),
+      store.get_in_block("RedeemPosition", id.toHexString())
     );
   }
 
   static load(id: Bytes): RedeemPosition | null {
     return changetype<RedeemPosition | null>(
-      store.get("RedeemPosition", id.toHexString()),
+      store.get("RedeemPosition", id.toHexString())
     );
   }
 
@@ -7827,7 +7826,7 @@ export class GrantFund extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type GrantFund must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type GrantFund must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("GrantFund", id.toBytes().toHexString(), this);
     }
@@ -7835,13 +7834,13 @@ export class GrantFund extends Entity {
 
   static loadInBlock(id: Bytes): GrantFund | null {
     return changetype<GrantFund | null>(
-      store.get_in_block("GrantFund", id.toHexString()),
+      store.get_in_block("GrantFund", id.toHexString())
     );
   }
 
   static load(id: Bytes): GrantFund | null {
     return changetype<GrantFund | null>(
-      store.get("GrantFund", id.toHexString()),
+      store.get("GrantFund", id.toHexString())
     );
   }
 
@@ -7910,7 +7909,7 @@ export class DistributionPeriod extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DistributionPeriod must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DistributionPeriod must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DistributionPeriod", id.toBytes().toHexString(), this);
     }
@@ -7918,13 +7917,13 @@ export class DistributionPeriod extends Entity {
 
   static loadInBlock(id: Bytes): DistributionPeriod | null {
     return changetype<DistributionPeriod | null>(
-      store.get_in_block("DistributionPeriod", id.toHexString()),
+      store.get_in_block("DistributionPeriod", id.toHexString())
     );
   }
 
   static load(id: Bytes): DistributionPeriod | null {
     return changetype<DistributionPeriod | null>(
-      store.get("DistributionPeriod", id.toHexString()),
+      store.get("DistributionPeriod", id.toHexString())
     );
   }
 
@@ -8114,7 +8113,7 @@ export class Proposal extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type Proposal must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type Proposal must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("Proposal", id.toBytes().toHexString(), this);
     }
@@ -8122,7 +8121,7 @@ export class Proposal extends Entity {
 
   static loadInBlock(id: Bytes): Proposal | null {
     return changetype<Proposal | null>(
-      store.get_in_block("Proposal", id.toHexString()),
+      store.get_in_block("Proposal", id.toHexString())
     );
   }
 
@@ -8290,7 +8289,7 @@ export class ProposalParams extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ProposalParams must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ProposalParams must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ProposalParams", id.toBytes().toHexString(), this);
     }
@@ -8298,13 +8297,13 @@ export class ProposalParams extends Entity {
 
   static loadInBlock(id: Bytes): ProposalParams | null {
     return changetype<ProposalParams | null>(
-      store.get_in_block("ProposalParams", id.toHexString()),
+      store.get_in_block("ProposalParams", id.toHexString())
     );
   }
 
   static load(id: Bytes): ProposalParams | null {
     return changetype<ProposalParams | null>(
-      store.get("ProposalParams", id.toHexString()),
+      store.get("ProposalParams", id.toHexString())
     );
   }
 
@@ -8397,12 +8396,12 @@ export class DistributionPeriodVote extends Entity {
     let id = this.get("id");
     assert(
       id != null,
-      "Cannot save DistributionPeriodVote entity without an ID",
+      "Cannot save DistributionPeriodVote entity without an ID"
     );
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DistributionPeriodVote must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DistributionPeriodVote must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DistributionPeriodVote", id.toBytes().toHexString(), this);
     }
@@ -8410,13 +8409,13 @@ export class DistributionPeriodVote extends Entity {
 
   static loadInBlock(id: Bytes): DistributionPeriodVote | null {
     return changetype<DistributionPeriodVote | null>(
-      store.get_in_block("DistributionPeriodVote", id.toHexString()),
+      store.get_in_block("DistributionPeriodVote", id.toHexString())
     );
   }
 
   static load(id: Bytes): DistributionPeriodVote | null {
     return changetype<DistributionPeriodVote | null>(
-      store.get("DistributionPeriodVote", id.toHexString()),
+      store.get("DistributionPeriodVote", id.toHexString())
     );
   }
 
@@ -8471,7 +8470,7 @@ export class DistributionPeriodVote extends Entity {
   set initialFundingStageVotingPowerRecordedPostVote(value: BigDecimal) {
     this.set(
       "initialFundingStageVotingPowerRecordedPostVote",
-      Value.fromBigDecimal(value),
+      Value.fromBigDecimal(value)
     );
   }
 
@@ -8487,7 +8486,7 @@ export class DistributionPeriodVote extends Entity {
   set remainingFundingStageVotingPowerRecordedPostVote(value: BigDecimal) {
     this.set(
       "remainingFundingStageVotingPowerRecordedPostVote",
-      Value.fromBigDecimal(value),
+      Value.fromBigDecimal(value)
     );
   }
 
@@ -8503,7 +8502,7 @@ export class DistributionPeriodVote extends Entity {
   set initialScreeningStageVotingPowerRecordedPostVote(value: BigDecimal) {
     this.set(
       "initialScreeningStageVotingPowerRecordedPostVote",
-      Value.fromBigDecimal(value),
+      Value.fromBigDecimal(value)
     );
   }
 
@@ -8519,7 +8518,7 @@ export class DistributionPeriodVote extends Entity {
   set remainingScreeningStageVotingPowerRecordedPostVote(value: BigDecimal) {
     this.set(
       "remainingScreeningStageVotingPowerRecordedPostVote",
-      Value.fromBigDecimal(value),
+      Value.fromBigDecimal(value)
     );
   }
 
@@ -8562,7 +8561,7 @@ export class ScreeningVote extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ScreeningVote must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ScreeningVote must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ScreeningVote", id.toBytes().toHexString(), this);
     }
@@ -8570,13 +8569,13 @@ export class ScreeningVote extends Entity {
 
   static loadInBlock(id: Bytes): ScreeningVote | null {
     return changetype<ScreeningVote | null>(
-      store.get_in_block("ScreeningVote", id.toHexString()),
+      store.get_in_block("ScreeningVote", id.toHexString())
     );
   }
 
   static load(id: Bytes): ScreeningVote | null {
     return changetype<ScreeningVote | null>(
-      store.get("ScreeningVote", id.toHexString()),
+      store.get("ScreeningVote", id.toHexString())
     );
   }
 
@@ -8671,7 +8670,7 @@ export class FundingVote extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type FundingVote must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type FundingVote must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("FundingVote", id.toBytes().toHexString(), this);
     }
@@ -8679,13 +8678,13 @@ export class FundingVote extends Entity {
 
   static loadInBlock(id: Bytes): FundingVote | null {
     return changetype<FundingVote | null>(
-      store.get_in_block("FundingVote", id.toHexString()),
+      store.get_in_block("FundingVote", id.toHexString())
     );
   }
 
   static load(id: Bytes): FundingVote | null {
     return changetype<FundingVote | null>(
-      store.get("FundingVote", id.toHexString()),
+      store.get("FundingVote", id.toHexString())
     );
   }
 
@@ -8793,7 +8792,7 @@ export class FundedSlate extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type FundedSlate must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type FundedSlate must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("FundedSlate", id.toBytes().toHexString(), this);
     }
@@ -8801,13 +8800,13 @@ export class FundedSlate extends Entity {
 
   static loadInBlock(id: Bytes): FundedSlate | null {
     return changetype<FundedSlate | null>(
-      store.get_in_block("FundedSlate", id.toHexString()),
+      store.get_in_block("FundedSlate", id.toHexString())
     );
   }
 
   static load(id: Bytes): FundedSlate | null {
     return changetype<FundedSlate | null>(
-      store.get("FundedSlate", id.toHexString()),
+      store.get("FundedSlate", id.toHexString())
     );
   }
 
@@ -8900,12 +8899,12 @@ export class DelegateRewardClaimed extends Entity {
     let id = this.get("id");
     assert(
       id != null,
-      "Cannot save DelegateRewardClaimed entity without an ID",
+      "Cannot save DelegateRewardClaimed entity without an ID"
     );
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DelegateRewardClaimed must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DelegateRewardClaimed must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DelegateRewardClaimed", id.toBytes().toHexString(), this);
     }
@@ -8913,13 +8912,13 @@ export class DelegateRewardClaimed extends Entity {
 
   static loadInBlock(id: Bytes): DelegateRewardClaimed | null {
     return changetype<DelegateRewardClaimed | null>(
-      store.get_in_block("DelegateRewardClaimed", id.toHexString()),
+      store.get_in_block("DelegateRewardClaimed", id.toHexString())
     );
   }
 
   static load(id: Bytes): DelegateRewardClaimed | null {
     return changetype<DelegateRewardClaimed | null>(
-      store.get("DelegateRewardClaimed", id.toHexString()),
+      store.get("DelegateRewardClaimed", id.toHexString())
     );
   }
 
@@ -9027,7 +9026,7 @@ export class FundTreasury extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type FundTreasury must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type FundTreasury must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("FundTreasury", id.toBytes().toHexString(), this);
     }
@@ -9035,13 +9034,13 @@ export class FundTreasury extends Entity {
 
   static loadInBlock(id: Bytes): FundTreasury | null {
     return changetype<FundTreasury | null>(
-      store.get_in_block("FundTreasury", id.toHexString()),
+      store.get_in_block("FundTreasury", id.toHexString())
     );
   }
 
   static load(id: Bytes): FundTreasury | null {
     return changetype<FundTreasury | null>(
-      store.get("FundTreasury", id.toHexString()),
+      store.get("FundTreasury", id.toHexString())
     );
   }
 
@@ -9136,7 +9135,7 @@ export class FundedSlateUpdated extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type FundedSlateUpdated must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type FundedSlateUpdated must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("FundedSlateUpdated", id.toBytes().toHexString(), this);
     }
@@ -9144,13 +9143,13 @@ export class FundedSlateUpdated extends Entity {
 
   static loadInBlock(id: Bytes): FundedSlateUpdated | null {
     return changetype<FundedSlateUpdated | null>(
-      store.get_in_block("FundedSlateUpdated", id.toHexString()),
+      store.get_in_block("FundedSlateUpdated", id.toHexString())
     );
   }
 
   static load(id: Bytes): FundedSlateUpdated | null {
     return changetype<FundedSlateUpdated | null>(
-      store.get("FundedSlateUpdated", id.toHexString()),
+      store.get("FundedSlateUpdated", id.toHexString())
     );
   }
 
@@ -9245,7 +9244,7 @@ export class ProposalCreated extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ProposalCreated must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ProposalCreated must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ProposalCreated", id.toBytes().toHexString(), this);
     }
@@ -9253,13 +9252,13 @@ export class ProposalCreated extends Entity {
 
   static loadInBlock(id: Bytes): ProposalCreated | null {
     return changetype<ProposalCreated | null>(
-      store.get_in_block("ProposalCreated", id.toHexString()),
+      store.get_in_block("ProposalCreated", id.toHexString())
     );
   }
 
   static load(id: Bytes): ProposalCreated | null {
     return changetype<ProposalCreated | null>(
-      store.get("ProposalCreated", id.toHexString()),
+      store.get("ProposalCreated", id.toHexString())
     );
   }
 
@@ -9445,7 +9444,7 @@ export class ProposalExecuted extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type ProposalExecuted must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type ProposalExecuted must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("ProposalExecuted", id.toBytes().toHexString(), this);
     }
@@ -9453,13 +9452,13 @@ export class ProposalExecuted extends Entity {
 
   static loadInBlock(id: Bytes): ProposalExecuted | null {
     return changetype<ProposalExecuted | null>(
-      store.get_in_block("ProposalExecuted", id.toHexString()),
+      store.get_in_block("ProposalExecuted", id.toHexString())
     );
   }
 
   static load(id: Bytes): ProposalExecuted | null {
     return changetype<ProposalExecuted | null>(
-      store.get("ProposalExecuted", id.toHexString()),
+      store.get("ProposalExecuted", id.toHexString())
     );
   }
 
@@ -9539,12 +9538,12 @@ export class DistributionPeriodStarted extends Entity {
     let id = this.get("id");
     assert(
       id != null,
-      "Cannot save DistributionPeriodStarted entity without an ID",
+      "Cannot save DistributionPeriodStarted entity without an ID"
     );
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DistributionPeriodStarted must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DistributionPeriodStarted must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DistributionPeriodStarted", id.toBytes().toHexString(), this);
     }
@@ -9552,13 +9551,13 @@ export class DistributionPeriodStarted extends Entity {
 
   static loadInBlock(id: Bytes): DistributionPeriodStarted | null {
     return changetype<DistributionPeriodStarted | null>(
-      store.get_in_block("DistributionPeriodStarted", id.toHexString()),
+      store.get_in_block("DistributionPeriodStarted", id.toHexString())
     );
   }
 
   static load(id: Bytes): DistributionPeriodStarted | null {
     return changetype<DistributionPeriodStarted | null>(
-      store.get("DistributionPeriodStarted", id.toHexString()),
+      store.get("DistributionPeriodStarted", id.toHexString())
     );
   }
 
@@ -9666,7 +9665,7 @@ export class VoteCast extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type VoteCast must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type VoteCast must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("VoteCast", id.toBytes().toHexString(), this);
     }
@@ -9674,7 +9673,7 @@ export class VoteCast extends Entity {
 
   static loadInBlock(id: Bytes): VoteCast | null {
     return changetype<VoteCast | null>(
-      store.get_in_block("VoteCast", id.toHexString()),
+      store.get_in_block("VoteCast", id.toHexString())
     );
   }
 
@@ -9812,7 +9811,7 @@ export class DelegateChanged extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DelegateChanged must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DelegateChanged must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DelegateChanged", id.toBytes().toHexString(), this);
     }
@@ -9820,13 +9819,13 @@ export class DelegateChanged extends Entity {
 
   static loadInBlock(id: Bytes): DelegateChanged | null {
     return changetype<DelegateChanged | null>(
-      store.get_in_block("DelegateChanged", id.toHexString()),
+      store.get_in_block("DelegateChanged", id.toHexString())
     );
   }
 
   static load(id: Bytes): DelegateChanged | null {
     return changetype<DelegateChanged | null>(
-      store.get("DelegateChanged", id.toHexString()),
+      store.get("DelegateChanged", id.toHexString())
     );
   }
 
@@ -9934,7 +9933,7 @@ export class DelegateVotesChanged extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type DelegateVotesChanged must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DelegateVotesChanged must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("DelegateVotesChanged", id.toBytes().toHexString(), this);
     }
@@ -9942,13 +9941,13 @@ export class DelegateVotesChanged extends Entity {
 
   static loadInBlock(id: Bytes): DelegateVotesChanged | null {
     return changetype<DelegateVotesChanged | null>(
-      store.get_in_block("DelegateVotesChanged", id.toHexString()),
+      store.get_in_block("DelegateVotesChanged", id.toHexString())
     );
   }
 
   static load(id: Bytes): DelegateVotesChanged | null {
     return changetype<DelegateVotesChanged | null>(
-      store.get("DelegateVotesChanged", id.toHexString()),
+      store.get("DelegateVotesChanged", id.toHexString())
     );
   }
 
@@ -10056,7 +10055,7 @@ export class BurnWrap extends Entity {
     if (id) {
       assert(
         id.kind == ValueKind.BYTES,
-        `Entities of type BurnWrap must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type BurnWrap must have an ID of type Bytes but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
       store.set("BurnWrap", id.toBytes().toHexString(), this);
     }
@@ -10064,7 +10063,7 @@ export class BurnWrap extends Entity {
 
   static loadInBlock(id: Bytes): BurnWrap | null {
     return changetype<BurnWrap | null>(
-      store.get_in_block("BurnWrap", id.toHexString()),
+      store.get_in_block("BurnWrap", id.toHexString())
     );
   }
 

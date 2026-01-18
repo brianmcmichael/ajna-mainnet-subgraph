@@ -7,7 +7,7 @@ import {
   Entity,
   Bytes,
   Address,
-  BigInt,
+  BigInt
 } from "@graphprotocol/graph-ts";
 
 export class PoolCreated extends ethereum.Event {
@@ -41,7 +41,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.call(
       "ERC721_NON_SUBSET_HASH",
       "ERC721_NON_SUBSET_HASH():(bytes32)",
-      [],
+      []
     );
 
     return result[0].toBytes();
@@ -51,7 +51,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.tryCall(
       "ERC721_NON_SUBSET_HASH",
       "ERC721_NON_SUBSET_HASH():(bytes32)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -108,7 +108,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
   deployPool(
     collateral_: Address,
     quote_: Address,
-    interestRate_: BigInt,
+    interestRate_: BigInt
   ): Address {
     let result = super.call(
       "deployPool",
@@ -116,8 +116,8 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(collateral_),
         ethereum.Value.fromAddress(quote_),
-        ethereum.Value.fromUnsignedBigInt(interestRate_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(interestRate_)
+      ]
     );
 
     return result[0].toAddress();
@@ -126,7 +126,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
   try_deployPool(
     collateral_: Address,
     quote_: Address,
-    interestRate_: BigInt,
+    interestRate_: BigInt
   ): ethereum.CallResult<Address> {
     let result = super.tryCall(
       "deployPool",
@@ -134,8 +134,8 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(collateral_),
         ethereum.Value.fromAddress(quote_),
-        ethereum.Value.fromUnsignedBigInt(interestRate_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(interestRate_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -148,7 +148,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     collateral_: Address,
     quote_: Address,
     tokenIds_: Array<BigInt>,
-    interestRate_: BigInt,
+    interestRate_: BigInt
   ): Address {
     let result = super.call(
       "deployPool",
@@ -157,8 +157,8 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
         ethereum.Value.fromAddress(collateral_),
         ethereum.Value.fromAddress(quote_),
         ethereum.Value.fromUnsignedBigIntArray(tokenIds_),
-        ethereum.Value.fromUnsignedBigInt(interestRate_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(interestRate_)
+      ]
     );
 
     return result[0].toAddress();
@@ -168,7 +168,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     collateral_: Address,
     quote_: Address,
     tokenIds_: Array<BigInt>,
-    interestRate_: BigInt,
+    interestRate_: BigInt
   ): ethereum.CallResult<Address> {
     let result = super.tryCall(
       "deployPool",
@@ -177,8 +177,8 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
         ethereum.Value.fromAddress(collateral_),
         ethereum.Value.fromAddress(quote_),
         ethereum.Value.fromUnsignedBigIntArray(tokenIds_),
-        ethereum.Value.fromUnsignedBigInt(interestRate_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(interestRate_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -194,8 +194,8 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
       [
         ethereum.Value.fromFixedBytes(param0),
         ethereum.Value.fromAddress(param1),
-        ethereum.Value.fromAddress(param2),
-      ],
+        ethereum.Value.fromAddress(param2)
+      ]
     );
 
     return result[0].toAddress();
@@ -204,7 +204,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
   try_deployedPools(
     param0: Bytes,
     param1: Address,
-    param2: Address,
+    param2: Address
   ): ethereum.CallResult<Address> {
     let result = super.tryCall(
       "deployedPools",
@@ -212,8 +212,8 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
       [
         ethereum.Value.fromFixedBytes(param0),
         ethereum.Value.fromAddress(param1),
-        ethereum.Value.fromAddress(param2),
-      ],
+        ethereum.Value.fromAddress(param2)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -226,7 +226,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.call(
       "deployedPoolsList",
       "deployedPoolsList(uint256):(address)",
-      [ethereum.Value.fromUnsignedBigInt(param0)],
+      [ethereum.Value.fromUnsignedBigInt(param0)]
     );
 
     return result[0].toAddress();
@@ -236,7 +236,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.tryCall(
       "deployedPoolsList",
       "deployedPoolsList(uint256):(address)",
-      [ethereum.Value.fromUnsignedBigInt(param0)],
+      [ethereum.Value.fromUnsignedBigInt(param0)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -249,7 +249,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.call(
       "getDeployedPoolsList",
       "getDeployedPoolsList():(address[])",
-      [],
+      []
     );
 
     return result[0].toAddressArray();
@@ -259,7 +259,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.tryCall(
       "getDeployedPoolsList",
       "getDeployedPoolsList():(address[])",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -272,7 +272,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.call(
       "getNFTSubsetHash",
       "getNFTSubsetHash(uint256[]):(bytes32)",
-      [ethereum.Value.fromUnsignedBigIntArray(tokenIds_)],
+      [ethereum.Value.fromUnsignedBigIntArray(tokenIds_)]
     );
 
     return result[0].toBytes();
@@ -282,7 +282,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.tryCall(
       "getNFTSubsetHash",
       "getNFTSubsetHash(uint256[]):(bytes32)",
-      [ethereum.Value.fromUnsignedBigIntArray(tokenIds_)],
+      [ethereum.Value.fromUnsignedBigIntArray(tokenIds_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -295,7 +295,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.call(
       "getNumberOfDeployedPools",
       "getNumberOfDeployedPools():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -305,7 +305,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.tryCall(
       "getNumberOfDeployedPools",
       "getNumberOfDeployedPools():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -324,7 +324,7 @@ export class ERC721PoolFactory extends ethereum.SmartContract {
     let result = super.tryCall(
       "implementation",
       "implementation():(address)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();

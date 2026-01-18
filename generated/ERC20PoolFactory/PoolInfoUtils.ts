@@ -7,7 +7,7 @@ import {
   Entity,
   Bytes,
   Address,
-  BigInt,
+  BigInt
 } from "@graphprotocol/graph-ts";
 
 export class PoolInfoUtils__auctionInfoResult {
@@ -32,7 +32,7 @@ export class PoolInfoUtils__auctionInfoResult {
     value6: BigInt,
     value7: Address,
     value8: Address,
-    value9: Address,
+    value9: Address
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -122,7 +122,7 @@ export class PoolInfoUtils__auctionStatusResult {
     value5: BigInt,
     value6: BigInt,
     value7: BigInt,
-    value8: BigInt,
+    value8: BigInt
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -239,7 +239,7 @@ export class PoolInfoUtils__bucketInfoResult {
     value2: BigInt,
     value3: BigInt,
     value4: BigInt,
-    value5: BigInt,
+    value5: BigInt
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -297,7 +297,7 @@ export class PoolInfoUtils__poolLoansInfoResult {
     value1: BigInt,
     value2: Address,
     value3: BigInt,
-    value4: BigInt,
+    value4: BigInt
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -351,7 +351,7 @@ export class PoolInfoUtils__poolPricesInfoResult {
     value2: BigInt,
     value3: BigInt,
     value4: BigInt,
-    value5: BigInt,
+    value5: BigInt
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -409,7 +409,7 @@ export class PoolInfoUtils__poolReservesInfoResult {
     value1: BigInt,
     value2: BigInt,
     value3: BigInt,
-    value4: BigInt,
+    value4: BigInt
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -495,15 +495,15 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   auctionInfo(
     ajnaPool_: Address,
-    borrower_: Address,
+    borrower_: Address
   ): PoolInfoUtils__auctionInfoResult {
     let result = super.call(
       "auctionInfo",
       "auctionInfo(address,address):(address,uint256,uint256,uint256,uint256,uint256,uint256,address,address,address)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromAddress(borrower_),
-      ],
+        ethereum.Value.fromAddress(borrower_)
+      ]
     );
 
     return new PoolInfoUtils__auctionInfoResult(
@@ -516,21 +516,21 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       result[6].toBigInt(),
       result[7].toAddress(),
       result[8].toAddress(),
-      result[9].toAddress(),
+      result[9].toAddress()
     );
   }
 
   try_auctionInfo(
     ajnaPool_: Address,
-    borrower_: Address,
+    borrower_: Address
   ): ethereum.CallResult<PoolInfoUtils__auctionInfoResult> {
     let result = super.tryCall(
       "auctionInfo",
       "auctionInfo(address,address):(address,uint256,uint256,uint256,uint256,uint256,uint256,address,address,address)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromAddress(borrower_),
-      ],
+        ethereum.Value.fromAddress(borrower_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -547,22 +547,22 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[6].toBigInt(),
         value[7].toAddress(),
         value[8].toAddress(),
-        value[9].toAddress(),
-      ),
+        value[9].toAddress()
+      )
     );
   }
 
   auctionStatus(
     ajnaPool_: Address,
-    borrower_: Address,
+    borrower_: Address
   ): PoolInfoUtils__auctionStatusResult {
     let result = super.call(
       "auctionStatus",
       "auctionStatus(address,address):(uint256,uint256,uint256,bool,uint256,uint256,uint256,uint256,uint256)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromAddress(borrower_),
-      ],
+        ethereum.Value.fromAddress(borrower_)
+      ]
     );
 
     return new PoolInfoUtils__auctionStatusResult(
@@ -574,21 +574,21 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       result[5].toBigInt(),
       result[6].toBigInt(),
       result[7].toBigInt(),
-      result[8].toBigInt(),
+      result[8].toBigInt()
     );
   }
 
   try_auctionStatus(
     ajnaPool_: Address,
-    borrower_: Address,
+    borrower_: Address
   ): ethereum.CallResult<PoolInfoUtils__auctionStatusResult> {
     let result = super.tryCall(
       "auctionStatus",
       "auctionStatus(address,address):(uint256,uint256,uint256,bool,uint256,uint256,uint256,uint256,uint256)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromAddress(borrower_),
-      ],
+        ethereum.Value.fromAddress(borrower_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -604,8 +604,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[5].toBigInt(),
         value[6].toBigInt(),
         value[7].toBigInt(),
-        value[8].toBigInt(),
-      ),
+        value[8].toBigInt()
+      )
     );
   }
 
@@ -613,19 +613,19 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.call(
       "availableQuoteTokenAmount",
       "availableQuoteTokenAmount(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return result[0].toBigInt();
   }
 
   try_availableQuoteTokenAmount(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "availableQuoteTokenAmount",
       "availableQuoteTokenAmount(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -638,7 +638,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.call(
       "borrowFeeRate",
       "borrowFeeRate(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return result[0].toBigInt();
@@ -648,7 +648,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.tryCall(
       "borrowFeeRate",
       "borrowFeeRate(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -659,36 +659,36 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   borrowerInfo(
     ajnaPool_: Address,
-    borrower_: Address,
+    borrower_: Address
   ): PoolInfoUtils__borrowerInfoResult {
     let result = super.call(
       "borrowerInfo",
       "borrowerInfo(address,address):(uint256,uint256,uint256,uint256)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromAddress(borrower_),
-      ],
+        ethereum.Value.fromAddress(borrower_)
+      ]
     );
 
     return new PoolInfoUtils__borrowerInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
       result[2].toBigInt(),
-      result[3].toBigInt(),
+      result[3].toBigInt()
     );
   }
 
   try_borrowerInfo(
     ajnaPool_: Address,
-    borrower_: Address,
+    borrower_: Address
   ): ethereum.CallResult<PoolInfoUtils__borrowerInfoResult> {
     let result = super.tryCall(
       "borrowerInfo",
       "borrowerInfo(address,address):(uint256,uint256,uint256,uint256)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromAddress(borrower_),
-      ],
+        ethereum.Value.fromAddress(borrower_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -699,22 +699,22 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[0].toBigInt(),
         value[1].toBigInt(),
         value[2].toBigInt(),
-        value[3].toBigInt(),
-      ),
+        value[3].toBigInt()
+      )
     );
   }
 
   bucketInfo(
     ajnaPool_: Address,
-    index_: BigInt,
+    index_: BigInt
   ): PoolInfoUtils__bucketInfoResult {
     let result = super.call(
       "bucketInfo",
       "bucketInfo(address,uint256):(uint256,uint256,uint256,uint256,uint256,uint256)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return new PoolInfoUtils__bucketInfoResult(
@@ -723,21 +723,21 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       result[2].toBigInt(),
       result[3].toBigInt(),
       result[4].toBigInt(),
-      result[5].toBigInt(),
+      result[5].toBigInt()
     );
   }
 
   try_bucketInfo(
     ajnaPool_: Address,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<PoolInfoUtils__bucketInfoResult> {
     let result = super.tryCall(
       "bucketInfo",
       "bucketInfo(address,uint256):(uint256,uint256,uint256,uint256,uint256,uint256)",
       [
         ethereum.Value.fromAddress(ajnaPool_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -750,8 +750,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[2].toBigInt(),
         value[3].toBigInt(),
         value[4].toBigInt(),
-        value[5].toBigInt(),
-      ),
+        value[5].toBigInt()
+      )
     );
   }
 
@@ -759,7 +759,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.call(
       "depositFeeRate",
       "depositFeeRate(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return result[0].toBigInt();
@@ -769,7 +769,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.tryCall(
       "depositFeeRate",
       "depositFeeRate(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -780,7 +780,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   hpb(ajnaPool_: Address): BigInt {
     let result = super.call("hpb", "hpb(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
 
     return result[0].toBigInt();
@@ -788,7 +788,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   try_hpb(ajnaPool_: Address): ethereum.CallResult<BigInt> {
     let result = super.tryCall("hpb", "hpb(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -799,7 +799,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   hpbIndex(ajnaPool_: Address): BigInt {
     let result = super.call("hpbIndex", "hpbIndex(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
 
     return result[0].toBigInt();
@@ -807,7 +807,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   try_hpbIndex(ajnaPool_: Address): ethereum.CallResult<BigInt> {
     let result = super.tryCall("hpbIndex", "hpbIndex(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -818,7 +818,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   htp(ajnaPool_: Address): BigInt {
     let result = super.call("htp", "htp(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
 
     return result[0].toBigInt();
@@ -826,7 +826,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   try_htp(ajnaPool_: Address): ethereum.CallResult<BigInt> {
     let result = super.tryCall("htp", "htp(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -837,7 +837,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   indexToPrice(index_: BigInt): BigInt {
     let result = super.call("indexToPrice", "indexToPrice(uint256):(uint256)", [
-      ethereum.Value.fromUnsignedBigInt(index_),
+      ethereum.Value.fromUnsignedBigInt(index_)
     ]);
 
     return result[0].toBigInt();
@@ -847,7 +847,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.tryCall(
       "indexToPrice",
       "indexToPrice(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -860,7 +860,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.call(
       "lenderInterestMargin",
       "lenderInterestMargin(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return result[0].toBigInt();
@@ -870,7 +870,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.tryCall(
       "lenderInterestMargin",
       "lenderInterestMargin(address):(uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -886,8 +886,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(ajnaPool_),
         ethereum.Value.fromUnsignedBigInt(lp_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -896,7 +896,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
   try_lpToCollateral(
     ajnaPool_: Address,
     lp_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "lpToCollateral",
@@ -904,8 +904,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(ajnaPool_),
         ethereum.Value.fromUnsignedBigInt(lp_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -921,8 +921,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(ajnaPool_),
         ethereum.Value.fromUnsignedBigInt(lp_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -931,7 +931,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
   try_lpToQuoteTokens(
     ajnaPool_: Address,
     lp_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "lpToQuoteTokens",
@@ -939,8 +939,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(ajnaPool_),
         ethereum.Value.fromUnsignedBigInt(lp_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -951,7 +951,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   lup(ajnaPool_: Address): BigInt {
     let result = super.call("lup", "lup(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
 
     return result[0].toBigInt();
@@ -959,7 +959,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   try_lup(ajnaPool_: Address): ethereum.CallResult<BigInt> {
     let result = super.tryCall("lup", "lup(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -970,7 +970,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   lupIndex(ajnaPool_: Address): BigInt {
     let result = super.call("lupIndex", "lupIndex(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
 
     return result[0].toBigInt();
@@ -978,7 +978,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   try_lupIndex(ajnaPool_: Address): ethereum.CallResult<BigInt> {
     let result = super.tryCall("lupIndex", "lupIndex(address):(uint256)", [
-      ethereum.Value.fromAddress(ajnaPool_),
+      ethereum.Value.fromAddress(ajnaPool_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -989,7 +989,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   multicall(data: Array<Bytes>): Array<Bytes> {
     let result = super.call("multicall", "multicall(bytes[]):(bytes[])", [
-      ethereum.Value.fromBytesArray(data),
+      ethereum.Value.fromBytesArray(data)
     ]);
 
     return result[0].toBytesArray();
@@ -997,7 +997,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
 
   try_multicall(data: Array<Bytes>): ethereum.CallResult<Array<Bytes>> {
     let result = super.tryCall("multicall", "multicall(bytes[]):(bytes[])", [
-      ethereum.Value.fromBytesArray(data),
+      ethereum.Value.fromBytesArray(data)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1010,7 +1010,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.call(
       "poolLoansInfo",
       "poolLoansInfo(address):(uint256,uint256,address,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return new PoolInfoUtils__poolLoansInfoResult(
@@ -1018,17 +1018,17 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       result[1].toBigInt(),
       result[2].toAddress(),
       result[3].toBigInt(),
-      result[4].toBigInt(),
+      result[4].toBigInt()
     );
   }
 
   try_poolLoansInfo(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): ethereum.CallResult<PoolInfoUtils__poolLoansInfoResult> {
     let result = super.tryCall(
       "poolLoansInfo",
       "poolLoansInfo(address):(uint256,uint256,address,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1040,8 +1040,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[1].toBigInt(),
         value[2].toAddress(),
         value[3].toBigInt(),
-        value[4].toBigInt(),
-      ),
+        value[4].toBigInt()
+      )
     );
   }
 
@@ -1049,7 +1049,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.call(
       "poolPricesInfo",
       "poolPricesInfo(address):(uint256,uint256,uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return new PoolInfoUtils__poolPricesInfoResult(
@@ -1058,17 +1058,17 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       result[2].toBigInt(),
       result[3].toBigInt(),
       result[4].toBigInt(),
-      result[5].toBigInt(),
+      result[5].toBigInt()
     );
   }
 
   try_poolPricesInfo(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): ethereum.CallResult<PoolInfoUtils__poolPricesInfoResult> {
     let result = super.tryCall(
       "poolPricesInfo",
       "poolPricesInfo(address):(uint256,uint256,uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1081,8 +1081,8 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[2].toBigInt(),
         value[3].toBigInt(),
         value[4].toBigInt(),
-        value[5].toBigInt(),
-      ),
+        value[5].toBigInt()
+      )
     );
   }
 
@@ -1090,7 +1090,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.call(
       "poolReservesInfo",
       "poolReservesInfo(address):(uint256,uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return new PoolInfoUtils__poolReservesInfoResult(
@@ -1098,17 +1098,17 @@ export class PoolInfoUtils extends ethereum.SmartContract {
       result[1].toBigInt(),
       result[2].toBigInt(),
       result[3].toBigInt(),
-      result[4].toBigInt(),
+      result[4].toBigInt()
     );
   }
 
   try_poolReservesInfo(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): ethereum.CallResult<PoolInfoUtils__poolReservesInfoResult> {
     let result = super.tryCall(
       "poolReservesInfo",
       "poolReservesInfo(address):(uint256,uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1120,35 +1120,35 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[1].toBigInt(),
         value[2].toBigInt(),
         value[3].toBigInt(),
-        value[4].toBigInt(),
-      ),
+        value[4].toBigInt()
+      )
     );
   }
 
   poolUtilizationInfo(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): PoolInfoUtils__poolUtilizationInfoResult {
     let result = super.call(
       "poolUtilizationInfo",
       "poolUtilizationInfo(address):(uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return new PoolInfoUtils__poolUtilizationInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
       result[2].toBigInt(),
-      result[3].toBigInt(),
+      result[3].toBigInt()
     );
   }
 
   try_poolUtilizationInfo(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): ethereum.CallResult<PoolInfoUtils__poolUtilizationInfoResult> {
     let result = super.tryCall(
       "poolUtilizationInfo",
       "poolUtilizationInfo(address):(uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1159,14 +1159,14 @@ export class PoolInfoUtils extends ethereum.SmartContract {
         value[0].toBigInt(),
         value[1].toBigInt(),
         value[2].toBigInt(),
-        value[3].toBigInt(),
-      ),
+        value[3].toBigInt()
+      )
     );
   }
 
   priceToIndex(price_: BigInt): BigInt {
     let result = super.call("priceToIndex", "priceToIndex(uint256):(uint256)", [
-      ethereum.Value.fromUnsignedBigInt(price_),
+      ethereum.Value.fromUnsignedBigInt(price_)
     ]);
 
     return result[0].toBigInt();
@@ -1176,7 +1176,7 @@ export class PoolInfoUtils extends ethereum.SmartContract {
     let result = super.tryCall(
       "priceToIndex",
       "priceToIndex(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(price_)],
+      [ethereum.Value.fromUnsignedBigInt(price_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();

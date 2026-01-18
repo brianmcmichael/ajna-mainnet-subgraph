@@ -3,7 +3,7 @@
 import {
   Address,
   DataSourceTemplate,
-  DataSourceContext,
+  DataSourceContext
 } from "@graphprotocol/graph-ts";
 
 export class ERC20Pool extends DataSourceTemplate {
@@ -15,7 +15,7 @@ export class ERC20Pool extends DataSourceTemplate {
     DataSourceTemplate.createWithContext(
       "ERC20Pool",
       [address.toHex()],
-      context,
+      context
     );
   }
 }
@@ -29,7 +29,7 @@ export class ERC721Pool extends DataSourceTemplate {
     DataSourceTemplate.createWithContext(
       "ERC721Pool",
       [address.toHex()],
-      context,
+      context
     );
   }
 }

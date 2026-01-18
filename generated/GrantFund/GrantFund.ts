@@ -7,7 +7,7 @@ import {
   Entity,
   Bytes,
   Address,
-  BigInt,
+  BigInt
 } from "@graphprotocol/graph-ts";
 
 export class DelegateRewardClaimed extends ethereum.Event {
@@ -271,7 +271,7 @@ export class GrantFund__getDistributionPeriodInfoResult {
     value2: BigInt,
     value3: BigInt,
     value4: BigInt,
-    value5: Bytes,
+    value5: Bytes
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -285,7 +285,7 @@ export class GrantFund__getDistributionPeriodInfoResult {
     let map = new TypedMap<string, ethereum.Value>();
     map.set(
       "value0",
-      ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(this.value0)),
+      ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(this.value0))
     );
     map.set("value1", ethereum.Value.fromUnsignedBigInt(this.value1));
     map.set("value2", ethereum.Value.fromUnsignedBigInt(this.value2));
@@ -344,7 +344,7 @@ export class GrantFund__getProposalInfoResult {
     value2: BigInt,
     value3: BigInt,
     value4: BigInt,
-    value5: boolean,
+    value5: boolean
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -359,7 +359,7 @@ export class GrantFund__getProposalInfoResult {
     map.set("value0", ethereum.Value.fromUnsignedBigInt(this.value0));
     map.set(
       "value1",
-      ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(this.value1)),
+      ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(this.value1))
     );
     map.set("value2", ethereum.Value.fromUnsignedBigInt(this.value2));
     map.set("value3", ethereum.Value.fromUnsignedBigInt(this.value3));
@@ -442,36 +442,36 @@ export class GrantFund extends ethereum.SmartContract {
 
   _voterInfo(
     distributionId: BigInt,
-    voter: Address,
+    voter: Address
   ): GrantFund___voterInfoResult {
     let result = super.call(
       "_voterInfo",
       "_voterInfo(uint256,address):(uint128,uint128,uint248,bool)",
       [
         ethereum.Value.fromUnsignedBigInt(distributionId),
-        ethereum.Value.fromAddress(voter),
-      ],
+        ethereum.Value.fromAddress(voter)
+      ]
     );
 
     return new GrantFund___voterInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
       result[2].toBigInt(),
-      result[3].toBoolean(),
+      result[3].toBoolean()
     );
   }
 
   try__voterInfo(
     distributionId: BigInt,
-    voter: Address,
+    voter: Address
   ): ethereum.CallResult<GrantFund___voterInfoResult> {
     let result = super.tryCall(
       "_voterInfo",
       "_voterInfo(uint256,address):(uint128,uint128,uint248,bool)",
       [
         ethereum.Value.fromUnsignedBigInt(distributionId),
-        ethereum.Value.fromAddress(voter),
-      ],
+        ethereum.Value.fromAddress(voter)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -482,8 +482,8 @@ export class GrantFund extends ethereum.SmartContract {
         value[0].toBigInt(),
         value[1].toBigInt(),
         value[2].toBigInt(),
-        value[3].toBoolean(),
-      ),
+        value[3].toBoolean()
+      )
     );
   }
 
@@ -491,7 +491,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "ajnaTokenAddress",
       "ajnaTokenAddress():(address)",
-      [],
+      []
     );
 
     return result[0].toAddress();
@@ -501,7 +501,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.tryCall(
       "ajnaTokenAddress",
       "ajnaTokenAddress():(address)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -514,7 +514,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "claimDelegateReward",
       "claimDelegateReward(uint24):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))],
+      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))]
     );
 
     return result[0].toBigInt();
@@ -524,7 +524,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.tryCall(
       "claimDelegateReward",
       "claimDelegateReward(uint24):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))],
+      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -537,7 +537,7 @@ export class GrantFund extends ethereum.SmartContract {
     targets_: Array<Address>,
     values_: Array<BigInt>,
     calldatas_: Array<Bytes>,
-    descriptionHash_: Bytes,
+    descriptionHash_: Bytes
   ): BigInt {
     let result = super.call(
       "execute",
@@ -546,8 +546,8 @@ export class GrantFund extends ethereum.SmartContract {
         ethereum.Value.fromAddressArray(targets_),
         ethereum.Value.fromUnsignedBigIntArray(values_),
         ethereum.Value.fromBytesArray(calldatas_),
-        ethereum.Value.fromFixedBytes(descriptionHash_),
-      ],
+        ethereum.Value.fromFixedBytes(descriptionHash_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -557,7 +557,7 @@ export class GrantFund extends ethereum.SmartContract {
     targets_: Array<Address>,
     values_: Array<BigInt>,
     calldatas_: Array<Bytes>,
-    descriptionHash_: Bytes,
+    descriptionHash_: Bytes
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "execute",
@@ -566,8 +566,8 @@ export class GrantFund extends ethereum.SmartContract {
         ethereum.Value.fromAddressArray(targets_),
         ethereum.Value.fromUnsignedBigIntArray(values_),
         ethereum.Value.fromBytesArray(calldatas_),
-        ethereum.Value.fromFixedBytes(descriptionHash_),
-      ],
+        ethereum.Value.fromFixedBytes(descriptionHash_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -577,24 +577,24 @@ export class GrantFund extends ethereum.SmartContract {
   }
 
   fundingVote(
-    voteParams_: Array<GrantFund__fundingVoteInputVoteParams_Struct>,
+    voteParams_: Array<GrantFund__fundingVoteInputVoteParams_Struct>
   ): BigInt {
     let result = super.call(
       "fundingVote",
       "fundingVote((uint256,int256)[]):(uint256)",
-      [ethereum.Value.fromTupleArray(voteParams_)],
+      [ethereum.Value.fromTupleArray(voteParams_)]
     );
 
     return result[0].toBigInt();
   }
 
   try_fundingVote(
-    voteParams_: Array<GrantFund__fundingVoteInputVoteParams_Struct>,
+    voteParams_: Array<GrantFund__fundingVoteInputVoteParams_Struct>
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "fundingVote",
       "fundingVote((uint256,int256)[]):(uint256)",
-      [ethereum.Value.fromTupleArray(voteParams_)],
+      [ethereum.Value.fromTupleArray(voteParams_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -607,19 +607,19 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getChallengeStageStartBlock",
       "getChallengeStageStartBlock(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(endBlock_)],
+      [ethereum.Value.fromUnsignedBigInt(endBlock_)]
     );
 
     return result[0].toBigInt();
   }
 
   try_getChallengeStageStartBlock(
-    endBlock_: BigInt,
+    endBlock_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "getChallengeStageStartBlock",
       "getChallengeStageStartBlock(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(endBlock_)],
+      [ethereum.Value.fromUnsignedBigInt(endBlock_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -634,8 +634,8 @@ export class GrantFund extends ethereum.SmartContract {
       "getDelegateReward(uint24,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(voter_),
-      ],
+        ethereum.Value.fromAddress(voter_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -643,15 +643,15 @@ export class GrantFund extends ethereum.SmartContract {
 
   try_getDelegateReward(
     distributionId_: i32,
-    voter_: Address,
+    voter_: Address
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "getDelegateReward",
       "getDelegateReward(uint24,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(voter_),
-      ],
+        ethereum.Value.fromAddress(voter_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -664,7 +664,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getDescriptionHash",
       "getDescriptionHash(string):(bytes32)",
-      [ethereum.Value.fromString(description_)],
+      [ethereum.Value.fromString(description_)]
     );
 
     return result[0].toBytes();
@@ -674,7 +674,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.tryCall(
       "getDescriptionHash",
       "getDescriptionHash(string):(bytes32)",
-      [ethereum.Value.fromString(description_)],
+      [ethereum.Value.fromString(description_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -687,7 +687,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getDistributionId",
       "getDistributionId():(uint24)",
-      [],
+      []
     );
 
     return result[0].toI32();
@@ -697,7 +697,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.tryCall(
       "getDistributionId",
       "getDistributionId():(uint24)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -707,12 +707,12 @@ export class GrantFund extends ethereum.SmartContract {
   }
 
   getDistributionPeriodInfo(
-    distributionId_: i32,
+    distributionId_: i32
   ): GrantFund__getDistributionPeriodInfoResult {
     let result = super.call(
       "getDistributionPeriodInfo",
       "getDistributionPeriodInfo(uint24):(uint24,uint48,uint48,uint128,uint256,bytes32)",
-      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))],
+      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))]
     );
 
     return new GrantFund__getDistributionPeriodInfoResult(
@@ -721,17 +721,17 @@ export class GrantFund extends ethereum.SmartContract {
       result[2].toBigInt(),
       result[3].toBigInt(),
       result[4].toBigInt(),
-      result[5].toBytes(),
+      result[5].toBytes()
     );
   }
 
   try_getDistributionPeriodInfo(
-    distributionId_: i32,
+    distributionId_: i32
   ): ethereum.CallResult<GrantFund__getDistributionPeriodInfoResult> {
     let result = super.tryCall(
       "getDistributionPeriodInfo",
       "getDistributionPeriodInfo(uint24):(uint24,uint48,uint48,uint128,uint256,bytes32)",
-      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))],
+      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -744,8 +744,8 @@ export class GrantFund extends ethereum.SmartContract {
         value[2].toBigInt(),
         value[3].toBigInt(),
         value[4].toBigInt(),
-        value[5].toBytes(),
-      ),
+        value[5].toBytes()
+      )
     );
   }
 
@@ -753,19 +753,19 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getFundedProposalSlate",
       "getFundedProposalSlate(bytes32):(uint256[])",
-      [ethereum.Value.fromFixedBytes(slateHash_)],
+      [ethereum.Value.fromFixedBytes(slateHash_)]
     );
 
     return result[0].toBigIntArray();
   }
 
   try_getFundedProposalSlate(
-    slateHash_: Bytes,
+    slateHash_: Bytes
   ): ethereum.CallResult<Array<BigInt>> {
     let result = super.tryCall(
       "getFundedProposalSlate",
       "getFundedProposalSlate(bytes32):(uint256[])",
-      [ethereum.Value.fromFixedBytes(slateHash_)],
+      [ethereum.Value.fromFixedBytes(slateHash_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -778,19 +778,19 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getFundingStageEndBlock",
       "getFundingStageEndBlock(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(startBlock_)],
+      [ethereum.Value.fromUnsignedBigInt(startBlock_)]
     );
 
     return result[0].toBigInt();
   }
 
   try_getFundingStageEndBlock(
-    startBlock_: BigInt,
+    startBlock_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "getFundingStageEndBlock",
       "getFundingStageEndBlock(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(startBlock_)],
+      [ethereum.Value.fromUnsignedBigInt(startBlock_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -801,23 +801,25 @@ export class GrantFund extends ethereum.SmartContract {
 
   getFundingVotesCast(
     distributionId_: i32,
-    account_: Address,
+    account_: Address
   ): Array<GrantFund__getFundingVotesCastResultValue0Struct> {
     let result = super.call(
       "getFundingVotesCast",
       "getFundingVotesCast(uint24,address):((uint256,int256)[])",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
 
-    return result[0].toTupleArray<GrantFund__getFundingVotesCastResultValue0Struct>();
+    return result[0].toTupleArray<
+      GrantFund__getFundingVotesCastResultValue0Struct
+    >();
   }
 
   try_getFundingVotesCast(
     distributionId_: i32,
-    account_: Address,
+    account_: Address
   ): ethereum.CallResult<
     Array<GrantFund__getFundingVotesCastResultValue0Struct>
   > {
@@ -826,15 +828,15 @@ export class GrantFund extends ethereum.SmartContract {
       "getFundingVotesCast(uint24,address):((uint256,int256)[])",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
     return ethereum.CallResult.fromValue(
-      value[0].toTupleArray<GrantFund__getFundingVotesCastResultValue0Struct>(),
+      value[0].toTupleArray<GrantFund__getFundingVotesCastResultValue0Struct>()
     );
   }
 
@@ -844,8 +846,8 @@ export class GrantFund extends ethereum.SmartContract {
       "getHasClaimedRewards(uint256,address):(bool)",
       [
         ethereum.Value.fromUnsignedBigInt(distributionId_),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
 
     return result[0].toBoolean();
@@ -853,15 +855,15 @@ export class GrantFund extends ethereum.SmartContract {
 
   try_getHasClaimedRewards(
     distributionId_: BigInt,
-    account_: Address,
+    account_: Address
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "getHasClaimedRewards",
       "getHasClaimedRewards(uint256,address):(bool)",
       [
         ethereum.Value.fromUnsignedBigInt(distributionId_),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -874,7 +876,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getProposalInfo",
       "getProposalInfo(uint256):(uint256,uint24,uint128,uint128,int128,bool)",
-      [ethereum.Value.fromUnsignedBigInt(proposalId_)],
+      [ethereum.Value.fromUnsignedBigInt(proposalId_)]
     );
 
     return new GrantFund__getProposalInfoResult(
@@ -883,17 +885,17 @@ export class GrantFund extends ethereum.SmartContract {
       result[2].toBigInt(),
       result[3].toBigInt(),
       result[4].toBigInt(),
-      result[5].toBoolean(),
+      result[5].toBoolean()
     );
   }
 
   try_getProposalInfo(
-    proposalId_: BigInt,
+    proposalId_: BigInt
   ): ethereum.CallResult<GrantFund__getProposalInfoResult> {
     let result = super.tryCall(
       "getProposalInfo",
       "getProposalInfo(uint256):(uint256,uint24,uint128,uint128,int128,bool)",
-      [ethereum.Value.fromUnsignedBigInt(proposalId_)],
+      [ethereum.Value.fromUnsignedBigInt(proposalId_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -906,8 +908,8 @@ export class GrantFund extends ethereum.SmartContract {
         value[2].toBigInt(),
         value[3].toBigInt(),
         value[4].toBigInt(),
-        value[5].toBoolean(),
-      ),
+        value[5].toBoolean()
+      )
     );
   }
 
@@ -915,19 +917,19 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getScreeningStageEndBlock",
       "getScreeningStageEndBlock(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(startBlock_)],
+      [ethereum.Value.fromUnsignedBigInt(startBlock_)]
     );
 
     return result[0].toBigInt();
   }
 
   try_getScreeningStageEndBlock(
-    startBlock_: BigInt,
+    startBlock_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "getScreeningStageEndBlock",
       "getScreeningStageEndBlock(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(startBlock_)],
+      [ethereum.Value.fromUnsignedBigInt(startBlock_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -942,8 +944,8 @@ export class GrantFund extends ethereum.SmartContract {
       "getScreeningVotesCast(uint256,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(distributionId_),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -951,15 +953,15 @@ export class GrantFund extends ethereum.SmartContract {
 
   try_getScreeningVotesCast(
     distributionId_: BigInt,
-    account_: Address,
+    account_: Address
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "getScreeningVotesCast",
       "getScreeningVotesCast(uint256,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(distributionId_),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -972,7 +974,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getSlateHash",
       "getSlateHash(uint256[]):(bytes32)",
-      [ethereum.Value.fromUnsignedBigIntArray(proposalIds_)],
+      [ethereum.Value.fromUnsignedBigIntArray(proposalIds_)]
     );
 
     return result[0].toBytes();
@@ -982,7 +984,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.tryCall(
       "getSlateHash",
       "getSlateHash(uint256[]):(bytes32)",
-      [ethereum.Value.fromUnsignedBigIntArray(proposalIds_)],
+      [ethereum.Value.fromUnsignedBigIntArray(proposalIds_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1010,19 +1012,19 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "getTopTenProposals",
       "getTopTenProposals(uint24):(uint256[])",
-      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))],
+      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))]
     );
 
     return result[0].toBigIntArray();
   }
 
   try_getTopTenProposals(
-    distributionId_: i32,
+    distributionId_: i32
   ): ethereum.CallResult<Array<BigInt>> {
     let result = super.tryCall(
       "getTopTenProposals",
       "getTopTenProposals(uint24):(uint256[])",
-      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))],
+      [ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1033,35 +1035,35 @@ export class GrantFund extends ethereum.SmartContract {
 
   getVoterInfo(
     distributionId_: i32,
-    account_: Address,
+    account_: Address
   ): GrantFund__getVoterInfoResult {
     let result = super.call(
       "getVoterInfo",
       "getVoterInfo(uint24,address):(uint128,uint128,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
 
     return new GrantFund__getVoterInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
-      result[2].toBigInt(),
+      result[2].toBigInt()
     );
   }
 
   try_getVoterInfo(
     distributionId_: i32,
-    account_: Address,
+    account_: Address
   ): ethereum.CallResult<GrantFund__getVoterInfoResult> {
     let result = super.tryCall(
       "getVoterInfo",
       "getVoterInfo(uint24,address):(uint128,uint128,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1071,8 +1073,8 @@ export class GrantFund extends ethereum.SmartContract {
       new GrantFund__getVoterInfoResult(
         value[0].toBigInt(),
         value[1].toBigInt(),
-        value[2].toBigInt(),
-      ),
+        value[2].toBigInt()
+      )
     );
   }
 
@@ -1082,8 +1084,8 @@ export class GrantFund extends ethereum.SmartContract {
       "getVotesFunding(uint24,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -1091,15 +1093,15 @@ export class GrantFund extends ethereum.SmartContract {
 
   try_getVotesFunding(
     distributionId_: i32,
-    account_: Address,
+    account_: Address
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "getVotesFunding",
       "getVotesFunding(uint24,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1114,8 +1116,8 @@ export class GrantFund extends ethereum.SmartContract {
       "getVotesScreening(uint24,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -1123,15 +1125,15 @@ export class GrantFund extends ethereum.SmartContract {
 
   try_getVotesScreening(
     distributionId_: i32,
-    account_: Address,
+    account_: Address
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "getVotesScreening",
       "getVotesScreening(uint24,address):(uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-        ethereum.Value.fromAddress(account_),
-      ],
+        ethereum.Value.fromAddress(account_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1144,7 +1146,7 @@ export class GrantFund extends ethereum.SmartContract {
     targets_: Array<Address>,
     values_: Array<BigInt>,
     calldatas_: Array<Bytes>,
-    descriptionHash_: Bytes,
+    descriptionHash_: Bytes
   ): BigInt {
     let result = super.call(
       "hashProposal",
@@ -1153,8 +1155,8 @@ export class GrantFund extends ethereum.SmartContract {
         ethereum.Value.fromAddressArray(targets_),
         ethereum.Value.fromUnsignedBigIntArray(values_),
         ethereum.Value.fromBytesArray(calldatas_),
-        ethereum.Value.fromFixedBytes(descriptionHash_),
-      ],
+        ethereum.Value.fromFixedBytes(descriptionHash_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -1164,7 +1166,7 @@ export class GrantFund extends ethereum.SmartContract {
     targets_: Array<Address>,
     values_: Array<BigInt>,
     calldatas_: Array<Bytes>,
-    descriptionHash_: Bytes,
+    descriptionHash_: Bytes
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "hashProposal",
@@ -1173,8 +1175,8 @@ export class GrantFund extends ethereum.SmartContract {
         ethereum.Value.fromAddressArray(targets_),
         ethereum.Value.fromUnsignedBigIntArray(values_),
         ethereum.Value.fromBytesArray(calldatas_),
-        ethereum.Value.fromFixedBytes(descriptionHash_),
-      ],
+        ethereum.Value.fromFixedBytes(descriptionHash_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1187,7 +1189,7 @@ export class GrantFund extends ethereum.SmartContract {
     targets_: Array<Address>,
     values_: Array<BigInt>,
     calldatas_: Array<Bytes>,
-    description_: string,
+    description_: string
   ): BigInt {
     let result = super.call(
       "propose",
@@ -1196,8 +1198,8 @@ export class GrantFund extends ethereum.SmartContract {
         ethereum.Value.fromAddressArray(targets_),
         ethereum.Value.fromUnsignedBigIntArray(values_),
         ethereum.Value.fromBytesArray(calldatas_),
-        ethereum.Value.fromString(description_),
-      ],
+        ethereum.Value.fromString(description_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -1207,7 +1209,7 @@ export class GrantFund extends ethereum.SmartContract {
     targets_: Array<Address>,
     values_: Array<BigInt>,
     calldatas_: Array<Bytes>,
-    description_: string,
+    description_: string
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "propose",
@@ -1216,8 +1218,8 @@ export class GrantFund extends ethereum.SmartContract {
         ethereum.Value.fromAddressArray(targets_),
         ethereum.Value.fromUnsignedBigIntArray(values_),
         ethereum.Value.fromBytesArray(calldatas_),
-        ethereum.Value.fromString(description_),
-      ],
+        ethereum.Value.fromString(description_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1227,24 +1229,24 @@ export class GrantFund extends ethereum.SmartContract {
   }
 
   screeningVote(
-    voteParams_: Array<GrantFund__screeningVoteInputVoteParams_Struct>,
+    voteParams_: Array<GrantFund__screeningVoteInputVoteParams_Struct>
   ): BigInt {
     let result = super.call(
       "screeningVote",
       "screeningVote((uint256,uint256)[]):(uint256)",
-      [ethereum.Value.fromTupleArray(voteParams_)],
+      [ethereum.Value.fromTupleArray(voteParams_)]
     );
 
     return result[0].toBigInt();
   }
 
   try_screeningVote(
-    voteParams_: Array<GrantFund__screeningVoteInputVoteParams_Struct>,
+    voteParams_: Array<GrantFund__screeningVoteInputVoteParams_Struct>
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "screeningVote",
       "screeningVote((uint256,uint256)[]):(uint256)",
-      [ethereum.Value.fromTupleArray(voteParams_)],
+      [ethereum.Value.fromTupleArray(voteParams_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1257,7 +1259,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.call(
       "startNewDistributionPeriod",
       "startNewDistributionPeriod():(uint24)",
-      [],
+      []
     );
 
     return result[0].toI32();
@@ -1267,7 +1269,7 @@ export class GrantFund extends ethereum.SmartContract {
     let result = super.tryCall(
       "startNewDistributionPeriod",
       "startNewDistributionPeriod():(uint24)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1278,7 +1280,7 @@ export class GrantFund extends ethereum.SmartContract {
 
   state(proposalId_: BigInt): i32 {
     let result = super.call("state", "state(uint256):(uint8)", [
-      ethereum.Value.fromUnsignedBigInt(proposalId_),
+      ethereum.Value.fromUnsignedBigInt(proposalId_)
     ]);
 
     return result[0].toI32();
@@ -1286,7 +1288,7 @@ export class GrantFund extends ethereum.SmartContract {
 
   try_state(proposalId_: BigInt): ethereum.CallResult<i32> {
     let result = super.tryCall("state", "state(uint256):(uint8)", [
-      ethereum.Value.fromUnsignedBigInt(proposalId_),
+      ethereum.Value.fromUnsignedBigInt(proposalId_)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1316,8 +1318,8 @@ export class GrantFund extends ethereum.SmartContract {
       "updateSlate(uint256[],uint24):(bool)",
       [
         ethereum.Value.fromUnsignedBigIntArray(proposalIds_),
-        ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-      ],
+        ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))
+      ]
     );
 
     return result[0].toBoolean();
@@ -1325,15 +1327,15 @@ export class GrantFund extends ethereum.SmartContract {
 
   try_updateSlate(
     proposalIds_: Array<BigInt>,
-    distributionId_: i32,
+    distributionId_: i32
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "updateSlate",
       "updateSlate(uint256[],uint24):(bool)",
       [
         ethereum.Value.fromUnsignedBigIntArray(proposalIds_),
-        ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_)),
-      ],
+        ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(distributionId_))
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1501,7 +1503,9 @@ export class FundingVoteCall__Inputs {
   }
 
   get voteParams_(): Array<FundingVoteCallVoteParams_Struct> {
-    return this._call.inputValues[0].value.toTupleArray<FundingVoteCallVoteParams_Struct>();
+    return this._call.inputValues[0].value.toTupleArray<
+      FundingVoteCallVoteParams_Struct
+    >();
   }
 }
 
@@ -1591,7 +1595,9 @@ export class ScreeningVoteCall__Inputs {
   }
 
   get voteParams_(): Array<ScreeningVoteCallVoteParams_Struct> {
-    return this._call.inputValues[0].value.toTupleArray<ScreeningVoteCallVoteParams_Struct>();
+    return this._call.inputValues[0].value.toTupleArray<
+      ScreeningVoteCallVoteParams_Struct
+    >();
   }
 }
 

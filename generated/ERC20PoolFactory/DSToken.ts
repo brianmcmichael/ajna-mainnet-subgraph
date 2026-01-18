@@ -7,7 +7,7 @@ import {
   Entity,
   Bytes,
   Address,
-  BigInt,
+  BigInt
 } from "@graphprotocol/graph-ts";
 
 export class Mint extends ethereum.Event {
@@ -203,7 +203,7 @@ export class DSToken extends ethereum.SmartContract {
   approve(guy: Address, wad: BigInt): boolean {
     let result = super.call("approve", "approve(address,uint256):(bool)", [
       ethereum.Value.fromAddress(guy),
-      ethereum.Value.fromUnsignedBigInt(wad),
+      ethereum.Value.fromUnsignedBigInt(wad)
     ]);
 
     return result[0].toBoolean();
@@ -212,7 +212,7 @@ export class DSToken extends ethereum.SmartContract {
   try_approve(guy: Address, wad: BigInt): ethereum.CallResult<boolean> {
     let result = super.tryCall("approve", "approve(address,uint256):(bool)", [
       ethereum.Value.fromAddress(guy),
-      ethereum.Value.fromUnsignedBigInt(wad),
+      ethereum.Value.fromUnsignedBigInt(wad)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -243,8 +243,8 @@ export class DSToken extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(src),
         ethereum.Value.fromAddress(dst),
-        ethereum.Value.fromUnsignedBigInt(wad),
-      ],
+        ethereum.Value.fromUnsignedBigInt(wad)
+      ]
     );
 
     return result[0].toBoolean();
@@ -253,7 +253,7 @@ export class DSToken extends ethereum.SmartContract {
   try_transferFrom(
     src: Address,
     dst: Address,
-    wad: BigInt,
+    wad: BigInt
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "transferFrom",
@@ -261,8 +261,8 @@ export class DSToken extends ethereum.SmartContract {
       [
         ethereum.Value.fromAddress(src),
         ethereum.Value.fromAddress(dst),
-        ethereum.Value.fromUnsignedBigInt(wad),
-      ],
+        ethereum.Value.fromUnsignedBigInt(wad)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -288,7 +288,7 @@ export class DSToken extends ethereum.SmartContract {
 
   balanceOf(src: Address): BigInt {
     let result = super.call("balanceOf", "balanceOf(address):(uint256)", [
-      ethereum.Value.fromAddress(src),
+      ethereum.Value.fromAddress(src)
     ]);
 
     return result[0].toBigInt();
@@ -296,7 +296,7 @@ export class DSToken extends ethereum.SmartContract {
 
   try_balanceOf(src: Address): ethereum.CallResult<BigInt> {
     let result = super.tryCall("balanceOf", "balanceOf(address):(uint256)", [
-      ethereum.Value.fromAddress(src),
+      ethereum.Value.fromAddress(src)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -353,7 +353,7 @@ export class DSToken extends ethereum.SmartContract {
   transfer(dst: Address, wad: BigInt): boolean {
     let result = super.call("transfer", "transfer(address,uint256):(bool)", [
       ethereum.Value.fromAddress(dst),
-      ethereum.Value.fromUnsignedBigInt(wad),
+      ethereum.Value.fromUnsignedBigInt(wad)
     ]);
 
     return result[0].toBoolean();
@@ -362,7 +362,7 @@ export class DSToken extends ethereum.SmartContract {
   try_transfer(dst: Address, wad: BigInt): ethereum.CallResult<boolean> {
     let result = super.tryCall("transfer", "transfer(address,uint256):(bool)", [
       ethereum.Value.fromAddress(dst),
-      ethereum.Value.fromUnsignedBigInt(wad),
+      ethereum.Value.fromUnsignedBigInt(wad)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -388,7 +388,7 @@ export class DSToken extends ethereum.SmartContract {
 
   approve1(guy: Address): boolean {
     let result = super.call("approve", "approve(address):(bool)", [
-      ethereum.Value.fromAddress(guy),
+      ethereum.Value.fromAddress(guy)
     ]);
 
     return result[0].toBoolean();
@@ -396,7 +396,7 @@ export class DSToken extends ethereum.SmartContract {
 
   try_approve1(guy: Address): ethereum.CallResult<boolean> {
     let result = super.tryCall("approve", "approve(address):(bool)", [
-      ethereum.Value.fromAddress(guy),
+      ethereum.Value.fromAddress(guy)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -409,7 +409,7 @@ export class DSToken extends ethereum.SmartContract {
     let result = super.call(
       "allowance",
       "allowance(address,address):(uint256)",
-      [ethereum.Value.fromAddress(src), ethereum.Value.fromAddress(guy)],
+      [ethereum.Value.fromAddress(src), ethereum.Value.fromAddress(guy)]
     );
 
     return result[0].toBigInt();
@@ -419,7 +419,7 @@ export class DSToken extends ethereum.SmartContract {
     let result = super.tryCall(
       "allowance",
       "allowance(address,address):(uint256)",
-      [ethereum.Value.fromAddress(src), ethereum.Value.fromAddress(guy)],
+      [ethereum.Value.fromAddress(src), ethereum.Value.fromAddress(guy)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();

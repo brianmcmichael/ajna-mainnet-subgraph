@@ -7,7 +7,7 @@ import {
   Entity,
   Bytes,
   Address,
-  BigInt,
+  BigInt
 } from "@graphprotocol/graph-ts";
 
 export class PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct extends ethereum.Tuple {
@@ -154,7 +154,7 @@ export class PoolInfoUtilsMulticall__poolDetailsMulticallResult {
     value1: PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolPriceInfo_Struct,
     value2: PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolRatesAndFees_Struct,
     value3: PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolReservesInfo_Struct,
-    value4: PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolUtilizationInfo_Struct,
+    value4: PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolUtilizationInfo_Struct
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -236,7 +236,7 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
     index_: BigInt,
     quoteTokenAddress_: Address,
     collateralTokenAddress_: Address,
-    isNFT_: boolean,
+    isNFT_: boolean
   ): PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct {
     let result = super.call(
       "poolBalanceDetails",
@@ -246,13 +246,13 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
         ethereum.Value.fromUnsignedBigInt(index_),
         ethereum.Value.fromAddress(quoteTokenAddress_),
         ethereum.Value.fromAddress(collateralTokenAddress_),
-        ethereum.Value.fromBoolean(isNFT_),
-      ],
+        ethereum.Value.fromBoolean(isNFT_)
+      ]
     );
 
-    return changetype<PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct>(
-      result[0].toTuple(),
-    );
+    return changetype<
+      PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct
+    >(result[0].toTuple());
   }
 
   try_poolBalanceDetails(
@@ -260,8 +260,10 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
     index_: BigInt,
     quoteTokenAddress_: Address,
     collateralTokenAddress_: Address,
-    isNFT_: boolean,
-  ): ethereum.CallResult<PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct> {
+    isNFT_: boolean
+  ): ethereum.CallResult<
+    PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct
+  > {
     let result = super.tryCall(
       "poolBalanceDetails",
       "poolBalanceDetails(address,uint256,address,address,bool):((uint256,uint256,uint256,uint256,uint256,uint256,uint256))",
@@ -270,57 +272,57 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
         ethereum.Value.fromUnsignedBigInt(index_),
         ethereum.Value.fromAddress(quoteTokenAddress_),
         ethereum.Value.fromAddress(collateralTokenAddress_),
-        ethereum.Value.fromBoolean(isNFT_),
-      ],
+        ethereum.Value.fromBoolean(isNFT_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
     return ethereum.CallResult.fromValue(
-      changetype<PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct>(
-        value[0].toTuple(),
-      ),
+      changetype<
+        PoolInfoUtilsMulticall__poolBalanceDetailsResultPoolBalanceDetails_Struct
+      >(value[0].toTuple())
     );
   }
 
   poolDetailsMulticall(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): PoolInfoUtilsMulticall__poolDetailsMulticallResult {
     let result = super.call(
       "poolDetailsMulticall",
       "poolDetailsMulticall(address):((uint256,uint256,address,uint256,uint256),(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256),(uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256,uint256))",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResult>(
       new PoolInfoUtilsMulticall__poolDetailsMulticallResult(
-        changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolLoansInfo_Struct>(
-          result[0].toTuple(),
-        ),
-        changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolPriceInfo_Struct>(
-          result[1].toTuple(),
-        ),
-        changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolRatesAndFees_Struct>(
-          result[2].toTuple(),
-        ),
-        changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolReservesInfo_Struct>(
-          result[3].toTuple(),
-        ),
-        changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolUtilizationInfo_Struct>(
-          result[4].toTuple(),
-        ),
-      ),
+        changetype<
+          PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolLoansInfo_Struct
+        >(result[0].toTuple()),
+        changetype<
+          PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolPriceInfo_Struct
+        >(result[1].toTuple()),
+        changetype<
+          PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolRatesAndFees_Struct
+        >(result[2].toTuple()),
+        changetype<
+          PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolReservesInfo_Struct
+        >(result[3].toTuple()),
+        changetype<
+          PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolUtilizationInfo_Struct
+        >(result[4].toTuple())
+      )
     );
   }
 
   try_poolDetailsMulticall(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): ethereum.CallResult<PoolInfoUtilsMulticall__poolDetailsMulticallResult> {
     let result = super.tryCall(
       "poolDetailsMulticall",
       "poolDetailsMulticall(address):((uint256,uint256,address,uint256,uint256),(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256),(uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256,uint256))",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -329,23 +331,23 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(
       changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResult>(
         new PoolInfoUtilsMulticall__poolDetailsMulticallResult(
-          changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolLoansInfo_Struct>(
-            value[0].toTuple(),
-          ),
-          changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolPriceInfo_Struct>(
-            value[1].toTuple(),
-          ),
-          changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolRatesAndFees_Struct>(
-            value[2].toTuple(),
-          ),
-          changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolReservesInfo_Struct>(
-            value[3].toTuple(),
-          ),
-          changetype<PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolUtilizationInfo_Struct>(
-            value[4].toTuple(),
-          ),
-        ),
-      ),
+          changetype<
+            PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolLoansInfo_Struct
+          >(value[0].toTuple()),
+          changetype<
+            PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolPriceInfo_Struct
+          >(value[1].toTuple()),
+          changetype<
+            PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolRatesAndFees_Struct
+          >(value[2].toTuple()),
+          changetype<
+            PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolReservesInfo_Struct
+          >(value[3].toTuple()),
+          changetype<
+            PoolInfoUtilsMulticall__poolDetailsMulticallResultPoolUtilizationInfo_Struct
+          >(value[4].toTuple())
+        )
+      )
     );
   }
 
@@ -359,7 +361,7 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
     let result = super.tryCall(
       "poolInfoUtils",
       "poolInfoUtils():(address)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -369,28 +371,30 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
   }
 
   poolRatesAndFeesMulticall(
-    ajnaPool_: Address,
+    ajnaPool_: Address
   ): PoolInfoUtilsMulticall__poolRatesAndFeesMulticallResult {
     let result = super.call(
       "poolRatesAndFeesMulticall",
       "poolRatesAndFeesMulticall(address):(uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
 
     return new PoolInfoUtilsMulticall__poolRatesAndFeesMulticallResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
-      result[2].toBigInt(),
+      result[2].toBigInt()
     );
   }
 
   try_poolRatesAndFeesMulticall(
-    ajnaPool_: Address,
-  ): ethereum.CallResult<PoolInfoUtilsMulticall__poolRatesAndFeesMulticallResult> {
+    ajnaPool_: Address
+  ): ethereum.CallResult<
+    PoolInfoUtilsMulticall__poolRatesAndFeesMulticallResult
+  > {
     let result = super.tryCall(
       "poolRatesAndFeesMulticall",
       "poolRatesAndFeesMulticall(address):(uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(ajnaPool_)],
+      [ethereum.Value.fromAddress(ajnaPool_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -400,8 +404,8 @@ export class PoolInfoUtilsMulticall extends ethereum.SmartContract {
       new PoolInfoUtilsMulticall__poolRatesAndFeesMulticallResult(
         value[0].toBigInt(),
         value[1].toBigInt(),
-        value[2].toBigInt(),
-      ),
+        value[2].toBigInt()
+      )
     );
   }
 }

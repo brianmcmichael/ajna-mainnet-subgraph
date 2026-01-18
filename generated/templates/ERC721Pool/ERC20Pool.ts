@@ -7,7 +7,7 @@ import {
   Entity,
   Bytes,
   Address,
-  BigInt,
+  BigInt
 } from "@graphprotocol/graph-ts";
 
 export class AddCollateral extends ethereum.Event {
@@ -855,7 +855,7 @@ export class ERC20Pool__auctionInfoResult {
     value6: BigInt,
     value7: Address,
     value8: Address,
-    value9: Address,
+    value9: Address
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -969,7 +969,7 @@ export class ERC20Pool__bucketInfoResult {
     value1: BigInt,
     value2: BigInt,
     value3: BigInt,
-    value4: BigInt,
+    value4: BigInt
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -1370,7 +1370,7 @@ export class ERC20Pool__reservesInfoResult {
     value1: BigInt,
     value2: BigInt,
     value3: BigInt,
-    value4: BigInt,
+    value4: BigInt
   ) {
     this.value0 = value0;
     this.value1 = value1;
@@ -1447,8 +1447,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       [
         ethereum.Value.fromUnsignedBigInt(amountToAdd_),
         ethereum.Value.fromUnsignedBigInt(index_),
-        ethereum.Value.fromUnsignedBigInt(expiry_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(expiry_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -1457,7 +1457,7 @@ export class ERC20Pool extends ethereum.SmartContract {
   try_addCollateral(
     amountToAdd_: BigInt,
     index_: BigInt,
-    expiry_: BigInt,
+    expiry_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "addCollateral",
@@ -1465,8 +1465,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       [
         ethereum.Value.fromUnsignedBigInt(amountToAdd_),
         ethereum.Value.fromUnsignedBigInt(index_),
-        ethereum.Value.fromUnsignedBigInt(expiry_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(expiry_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1478,7 +1478,7 @@ export class ERC20Pool extends ethereum.SmartContract {
   addQuoteToken(
     amount_: BigInt,
     index_: BigInt,
-    expiry_: BigInt,
+    expiry_: BigInt
   ): ERC20Pool__addQuoteTokenResult {
     let result = super.call(
       "addQuoteToken",
@@ -1486,20 +1486,20 @@ export class ERC20Pool extends ethereum.SmartContract {
       [
         ethereum.Value.fromUnsignedBigInt(amount_),
         ethereum.Value.fromUnsignedBigInt(index_),
-        ethereum.Value.fromUnsignedBigInt(expiry_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(expiry_)
+      ]
     );
 
     return new ERC20Pool__addQuoteTokenResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
   try_addQuoteToken(
     amount_: BigInt,
     index_: BigInt,
-    expiry_: BigInt,
+    expiry_: BigInt
   ): ethereum.CallResult<ERC20Pool__addQuoteTokenResult> {
     let result = super.tryCall(
       "addQuoteToken",
@@ -1507,8 +1507,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       [
         ethereum.Value.fromUnsignedBigInt(amount_),
         ethereum.Value.fromUnsignedBigInt(index_),
-        ethereum.Value.fromUnsignedBigInt(expiry_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(expiry_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1517,8 +1517,8 @@ export class ERC20Pool extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(
       new ERC20Pool__addQuoteTokenResult(
         value[0].toBigInt(),
-        value[1].toBigInt(),
-      ),
+        value[1].toBigInt()
+      )
     );
   }
 
@@ -1526,7 +1526,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "approvedTransferors",
       "approvedTransferors(address,address):(bool)",
-      [ethereum.Value.fromAddress(param0), ethereum.Value.fromAddress(param1)],
+      [ethereum.Value.fromAddress(param0), ethereum.Value.fromAddress(param1)]
     );
 
     return result[0].toBoolean();
@@ -1534,12 +1534,12 @@ export class ERC20Pool extends ethereum.SmartContract {
 
   try_approvedTransferors(
     param0: Address,
-    param1: Address,
+    param1: Address
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "approvedTransferors",
       "approvedTransferors(address,address):(bool)",
-      [ethereum.Value.fromAddress(param0), ethereum.Value.fromAddress(param1)],
+      [ethereum.Value.fromAddress(param0), ethereum.Value.fromAddress(param1)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1552,7 +1552,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "auctionInfo",
       "auctionInfo(address):(address,uint256,uint256,uint256,uint256,uint256,uint256,address,address,address)",
-      [ethereum.Value.fromAddress(borrower_)],
+      [ethereum.Value.fromAddress(borrower_)]
     );
 
     return new ERC20Pool__auctionInfoResult(
@@ -1565,17 +1565,17 @@ export class ERC20Pool extends ethereum.SmartContract {
       result[6].toBigInt(),
       result[7].toAddress(),
       result[8].toAddress(),
-      result[9].toAddress(),
+      result[9].toAddress()
     );
   }
 
   try_auctionInfo(
-    borrower_: Address,
+    borrower_: Address
   ): ethereum.CallResult<ERC20Pool__auctionInfoResult> {
     let result = super.tryCall(
       "auctionInfo",
       "auctionInfo(address):(address,uint256,uint256,uint256,uint256,uint256,uint256,address,address,address)",
-      [ethereum.Value.fromAddress(borrower_)],
+      [ethereum.Value.fromAddress(borrower_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1592,8 +1592,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         value[6].toBigInt(),
         value[7].toAddress(),
         value[8].toAddress(),
-        value[9].toAddress(),
-      ),
+        value[9].toAddress()
+      )
     );
   }
 
@@ -1601,23 +1601,23 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "borrowerInfo",
       "borrowerInfo(address):(uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(borrower_)],
+      [ethereum.Value.fromAddress(borrower_)]
     );
 
     return new ERC20Pool__borrowerInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
-      result[2].toBigInt(),
+      result[2].toBigInt()
     );
   }
 
   try_borrowerInfo(
-    borrower_: Address,
+    borrower_: Address
   ): ethereum.CallResult<ERC20Pool__borrowerInfoResult> {
     let result = super.tryCall(
       "borrowerInfo",
       "borrowerInfo(address):(uint256,uint256,uint256)",
-      [ethereum.Value.fromAddress(borrower_)],
+      [ethereum.Value.fromAddress(borrower_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1627,8 +1627,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       new ERC20Pool__borrowerInfoResult(
         value[0].toBigInt(),
         value[1].toBigInt(),
-        value[2].toBigInt(),
-      ),
+        value[2].toBigInt()
+      )
     );
   }
 
@@ -1636,7 +1636,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "bucketCollateralDust",
       "bucketCollateralDust(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(bucketIndex_)],
+      [ethereum.Value.fromUnsignedBigInt(bucketIndex_)]
     );
 
     return result[0].toBigInt();
@@ -1646,7 +1646,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "bucketCollateralDust",
       "bucketCollateralDust(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(bucketIndex_)],
+      [ethereum.Value.fromUnsignedBigInt(bucketIndex_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1659,7 +1659,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "bucketExchangeRate",
       "bucketExchangeRate(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
 
     return result[0].toBigInt();
@@ -1669,7 +1669,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "bucketExchangeRate",
       "bucketExchangeRate(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1682,7 +1682,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "bucketInfo",
       "bucketInfo(uint256):(uint256,uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
 
     return new ERC20Pool__bucketInfoResult(
@@ -1690,17 +1690,17 @@ export class ERC20Pool extends ethereum.SmartContract {
       result[1].toBigInt(),
       result[2].toBigInt(),
       result[3].toBigInt(),
-      result[4].toBigInt(),
+      result[4].toBigInt()
     );
   }
 
   try_bucketInfo(
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<ERC20Pool__bucketInfoResult> {
     let result = super.tryCall(
       "bucketInfo",
       "bucketInfo(uint256):(uint256,uint256,uint256,uint256,uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1712,8 +1712,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         value[1].toBigInt(),
         value[2].toBigInt(),
         value[3].toBigInt(),
-        value[4].toBigInt(),
-      ),
+        value[4].toBigInt()
+      )
     );
   }
 
@@ -1721,23 +1721,23 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "burnInfo",
       "burnInfo(uint256):(uint256,uint256,uint256)",
-      [ethereum.Value.fromUnsignedBigInt(burnEventEpoch_)],
+      [ethereum.Value.fromUnsignedBigInt(burnEventEpoch_)]
     );
 
     return new ERC20Pool__burnInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
-      result[2].toBigInt(),
+      result[2].toBigInt()
     );
   }
 
   try_burnInfo(
-    burnEventEpoch_: BigInt,
+    burnEventEpoch_: BigInt
   ): ethereum.CallResult<ERC20Pool__burnInfoResult> {
     let result = super.tryCall(
       "burnInfo",
       "burnInfo(uint256):(uint256,uint256,uint256)",
-      [ethereum.Value.fromUnsignedBigInt(burnEventEpoch_)],
+      [ethereum.Value.fromUnsignedBigInt(burnEventEpoch_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1747,8 +1747,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       new ERC20Pool__burnInfoResult(
         value[0].toBigInt(),
         value[1].toBigInt(),
-        value[2].toBigInt(),
-      ),
+        value[2].toBigInt()
+      )
     );
   }
 
@@ -1756,7 +1756,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "collateralAddress",
       "collateralAddress():(address)",
-      [],
+      []
     );
 
     return result[0].toAddress();
@@ -1766,7 +1766,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "collateralAddress",
       "collateralAddress():(address)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1779,7 +1779,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "collateralScale",
       "collateralScale():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -1789,7 +1789,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "collateralScale",
       "collateralScale():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1802,7 +1802,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "currentBurnEpoch",
       "currentBurnEpoch():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -1812,7 +1812,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "currentBurnEpoch",
       "currentBurnEpoch():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1825,14 +1825,14 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "debtInfo",
       "debtInfo():(uint256,uint256,uint256,uint256)",
-      [],
+      []
     );
 
     return new ERC20Pool__debtInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
       result[2].toBigInt(),
-      result[3].toBigInt(),
+      result[3].toBigInt()
     );
   }
 
@@ -1840,7 +1840,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "debtInfo",
       "debtInfo():(uint256,uint256,uint256,uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1851,14 +1851,14 @@ export class ERC20Pool extends ethereum.SmartContract {
         value[0].toBigInt(),
         value[1].toBigInt(),
         value[2].toBigInt(),
-        value[3].toBigInt(),
-      ),
+        value[3].toBigInt()
+      )
     );
   }
 
   depositIndex(debt_: BigInt): BigInt {
     let result = super.call("depositIndex", "depositIndex(uint256):(uint256)", [
-      ethereum.Value.fromUnsignedBigInt(debt_),
+      ethereum.Value.fromUnsignedBigInt(debt_)
     ]);
 
     return result[0].toBigInt();
@@ -1868,7 +1868,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "depositIndex",
       "depositIndex(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(debt_)],
+      [ethereum.Value.fromUnsignedBigInt(debt_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1879,7 +1879,7 @@ export class ERC20Pool extends ethereum.SmartContract {
 
   depositScale(index_: BigInt): BigInt {
     let result = super.call("depositScale", "depositScale(uint256):(uint256)", [
-      ethereum.Value.fromUnsignedBigInt(index_),
+      ethereum.Value.fromUnsignedBigInt(index_)
     ]);
 
     return result[0].toBigInt();
@@ -1889,7 +1889,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "depositScale",
       "depositScale(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1917,7 +1917,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "depositUpToIndex",
       "depositUpToIndex(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
 
     return result[0].toBigInt();
@@ -1927,7 +1927,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "depositUpToIndex",
       "depositUpToIndex(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(index_)],
+      [ethereum.Value.fromUnsignedBigInt(index_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1940,7 +1940,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "depositUtilization",
       "depositUtilization():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -1950,7 +1950,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "depositUtilization",
       "depositUtilization():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1963,14 +1963,14 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "emasInfo",
       "emasInfo():(uint256,uint256,uint256,uint256)",
-      [],
+      []
     );
 
     return new ERC20Pool__emasInfoResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
       result[2].toBigInt(),
-      result[3].toBigInt(),
+      result[3].toBigInt()
     );
   }
 
@@ -1978,7 +1978,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "emasInfo",
       "emasInfo():(uint256,uint256,uint256,uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -1989,15 +1989,15 @@ export class ERC20Pool extends ethereum.SmartContract {
         value[0].toBigInt(),
         value[1].toBigInt(),
         value[2].toBigInt(),
-        value[3].toBigInt(),
-      ),
+        value[3].toBigInt()
+      )
     );
   }
 
   flashFee(token_: Address, param1: BigInt): BigInt {
     let result = super.call("flashFee", "flashFee(address,uint256):(uint256)", [
       ethereum.Value.fromAddress(token_),
-      ethereum.Value.fromUnsignedBigInt(param1),
+      ethereum.Value.fromUnsignedBigInt(param1)
     ]);
 
     return result[0].toBigInt();
@@ -2009,8 +2009,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       "flashFee(address,uint256):(uint256)",
       [
         ethereum.Value.fromAddress(token_),
-        ethereum.Value.fromUnsignedBigInt(param1),
-      ],
+        ethereum.Value.fromUnsignedBigInt(param1)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2023,7 +2023,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     receiver_: Address,
     token_: Address,
     amount_: BigInt,
-    data_: Bytes,
+    data_: Bytes
   ): boolean {
     let result = super.call(
       "flashLoan",
@@ -2032,8 +2032,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromAddress(receiver_),
         ethereum.Value.fromAddress(token_),
         ethereum.Value.fromUnsignedBigInt(amount_),
-        ethereum.Value.fromBytes(data_),
-      ],
+        ethereum.Value.fromBytes(data_)
+      ]
     );
 
     return result[0].toBoolean();
@@ -2043,7 +2043,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     receiver_: Address,
     token_: Address,
     amount_: BigInt,
-    data_: Bytes,
+    data_: Bytes
   ): ethereum.CallResult<boolean> {
     let result = super.tryCall(
       "flashLoan",
@@ -2052,8 +2052,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromAddress(receiver_),
         ethereum.Value.fromAddress(token_),
         ethereum.Value.fromUnsignedBigInt(amount_),
-        ethereum.Value.fromBytes(data_),
-      ],
+        ethereum.Value.fromBytes(data_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2066,12 +2066,12 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "inflatorInfo",
       "inflatorInfo():(uint256,uint256)",
-      [],
+      []
     );
 
     return new ERC20Pool__inflatorInfoResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
@@ -2079,7 +2079,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "inflatorInfo",
       "inflatorInfo():(uint256,uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2088,8 +2088,8 @@ export class ERC20Pool extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(
       new ERC20Pool__inflatorInfoResult(
         value[0].toBigInt(),
-        value[1].toBigInt(),
-      ),
+        value[1].toBigInt()
+      )
     );
   }
 
@@ -2097,20 +2097,22 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "interestRateInfo",
       "interestRateInfo():(uint256,uint256)",
-      [],
+      []
     );
 
     return new ERC20Pool__interestRateInfoResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
-  try_interestRateInfo(): ethereum.CallResult<ERC20Pool__interestRateInfoResult> {
+  try_interestRateInfo(): ethereum.CallResult<
+    ERC20Pool__interestRateInfoResult
+  > {
     let result = super.tryCall(
       "interestRateInfo",
       "interestRateInfo():(uint256,uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2119,8 +2121,8 @@ export class ERC20Pool extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(
       new ERC20Pool__interestRateInfoResult(
         value[0].toBigInt(),
-        value[1].toBigInt(),
-      ),
+        value[1].toBigInt()
+      )
     );
   }
 
@@ -2128,29 +2130,29 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "kickerInfo",
       "kickerInfo(address):(uint256,uint256)",
-      [ethereum.Value.fromAddress(kicker_)],
+      [ethereum.Value.fromAddress(kicker_)]
     );
 
     return new ERC20Pool__kickerInfoResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
   try_kickerInfo(
-    kicker_: Address,
+    kicker_: Address
   ): ethereum.CallResult<ERC20Pool__kickerInfoResult> {
     let result = super.tryCall(
       "kickerInfo",
       "kickerInfo(address):(uint256,uint256)",
-      [ethereum.Value.fromAddress(kicker_)],
+      [ethereum.Value.fromAddress(kicker_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
     return ethereum.CallResult.fromValue(
-      new ERC20Pool__kickerInfoResult(value[0].toBigInt(), value[1].toBigInt()),
+      new ERC20Pool__kickerInfoResult(value[0].toBigInt(), value[1].toBigInt())
     );
   }
 
@@ -2160,62 +2162,62 @@ export class ERC20Pool extends ethereum.SmartContract {
       "lenderInfo(uint256,address):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(index_),
-        ethereum.Value.fromAddress(lender_),
-      ],
+        ethereum.Value.fromAddress(lender_)
+      ]
     );
 
     return new ERC20Pool__lenderInfoResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
   try_lenderInfo(
     index_: BigInt,
-    lender_: Address,
+    lender_: Address
   ): ethereum.CallResult<ERC20Pool__lenderInfoResult> {
     let result = super.tryCall(
       "lenderInfo",
       "lenderInfo(uint256,address):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(index_),
-        ethereum.Value.fromAddress(lender_),
-      ],
+        ethereum.Value.fromAddress(lender_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
     return ethereum.CallResult.fromValue(
-      new ERC20Pool__lenderInfoResult(value[0].toBigInt(), value[1].toBigInt()),
+      new ERC20Pool__lenderInfoResult(value[0].toBigInt(), value[1].toBigInt())
     );
   }
 
   loanInfo(loanId_: BigInt): ERC20Pool__loanInfoResult {
     let result = super.call("loanInfo", "loanInfo(uint256):(address,uint256)", [
-      ethereum.Value.fromUnsignedBigInt(loanId_),
+      ethereum.Value.fromUnsignedBigInt(loanId_)
     ]);
 
     return new ERC20Pool__loanInfoResult(
       result[0].toAddress(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
   try_loanInfo(
-    loanId_: BigInt,
+    loanId_: BigInt
   ): ethereum.CallResult<ERC20Pool__loanInfoResult> {
     let result = super.tryCall(
       "loanInfo",
       "loanInfo(uint256):(address,uint256)",
-      [ethereum.Value.fromUnsignedBigInt(loanId_)],
+      [ethereum.Value.fromUnsignedBigInt(loanId_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
     return ethereum.CallResult.fromValue(
-      new ERC20Pool__loanInfoResult(value[0].toAddress(), value[1].toBigInt()),
+      new ERC20Pool__loanInfoResult(value[0].toAddress(), value[1].toBigInt())
     );
   }
 
@@ -2223,13 +2225,13 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "loansInfo",
       "loansInfo():(address,uint256,uint256)",
-      [],
+      []
     );
 
     return new ERC20Pool__loansInfoResult(
       result[0].toAddress(),
       result[1].toBigInt(),
-      result[2].toBigInt(),
+      result[2].toBigInt()
     );
   }
 
@@ -2237,7 +2239,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "loansInfo",
       "loansInfo():(address,uint256,uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2247,8 +2249,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       new ERC20Pool__loansInfoResult(
         value[0].toAddress(),
         value[1].toBigInt(),
-        value[2].toBigInt(),
-      ),
+        value[2].toBigInt()
+      )
     );
   }
 
@@ -2259,8 +2261,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       [
         ethereum.Value.fromUnsignedBigInt(index_),
         ethereum.Value.fromAddress(spender_),
-        ethereum.Value.fromAddress(owner_),
-      ],
+        ethereum.Value.fromAddress(owner_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -2269,7 +2271,7 @@ export class ERC20Pool extends ethereum.SmartContract {
   try_lpAllowance(
     index_: BigInt,
     spender_: Address,
-    owner_: Address,
+    owner_: Address
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "lpAllowance",
@@ -2277,8 +2279,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       [
         ethereum.Value.fromUnsignedBigInt(index_),
         ethereum.Value.fromAddress(spender_),
-        ethereum.Value.fromAddress(owner_),
-      ],
+        ethereum.Value.fromAddress(owner_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2289,7 +2291,7 @@ export class ERC20Pool extends ethereum.SmartContract {
 
   maxFlashLoan(token_: Address): BigInt {
     let result = super.call("maxFlashLoan", "maxFlashLoan(address):(uint256)", [
-      ethereum.Value.fromAddress(token_),
+      ethereum.Value.fromAddress(token_)
     ]);
 
     return result[0].toBigInt();
@@ -2299,7 +2301,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "maxFlashLoan",
       "maxFlashLoan(address):(uint256)",
-      [ethereum.Value.fromAddress(token_)],
+      [ethereum.Value.fromAddress(token_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2312,7 +2314,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     maxAmount_: BigInt,
     fromIndex_: BigInt,
     toIndex_: BigInt,
-    expiry_: BigInt,
+    expiry_: BigInt
   ): ERC20Pool__moveQuoteTokenResult {
     let result = super.call(
       "moveQuoteToken",
@@ -2321,14 +2323,14 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
         ethereum.Value.fromUnsignedBigInt(fromIndex_),
         ethereum.Value.fromUnsignedBigInt(toIndex_),
-        ethereum.Value.fromUnsignedBigInt(expiry_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(expiry_)
+      ]
     );
 
     return new ERC20Pool__moveQuoteTokenResult(
       result[0].toBigInt(),
       result[1].toBigInt(),
-      result[2].toBigInt(),
+      result[2].toBigInt()
     );
   }
 
@@ -2336,7 +2338,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     maxAmount_: BigInt,
     fromIndex_: BigInt,
     toIndex_: BigInt,
-    expiry_: BigInt,
+    expiry_: BigInt
   ): ethereum.CallResult<ERC20Pool__moveQuoteTokenResult> {
     let result = super.tryCall(
       "moveQuoteToken",
@@ -2345,8 +2347,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
         ethereum.Value.fromUnsignedBigInt(fromIndex_),
         ethereum.Value.fromUnsignedBigInt(toIndex_),
-        ethereum.Value.fromUnsignedBigInt(expiry_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(expiry_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2356,14 +2358,14 @@ export class ERC20Pool extends ethereum.SmartContract {
       new ERC20Pool__moveQuoteTokenResult(
         value[0].toBigInt(),
         value[1].toBigInt(),
-        value[2].toBigInt(),
-      ),
+        value[2].toBigInt()
+      )
     );
   }
 
   multicall(data: Array<Bytes>): Array<Bytes> {
     let result = super.call("multicall", "multicall(bytes[]):(bytes[])", [
-      ethereum.Value.fromBytesArray(data),
+      ethereum.Value.fromBytesArray(data)
     ]);
 
     return result[0].toBytesArray();
@@ -2371,7 +2373,7 @@ export class ERC20Pool extends ethereum.SmartContract {
 
   try_multicall(data: Array<Bytes>): ethereum.CallResult<Array<Bytes>> {
     let result = super.tryCall("multicall", "multicall(bytes[]):(bytes[])", [
-      ethereum.Value.fromBytesArray(data),
+      ethereum.Value.fromBytesArray(data)
     ]);
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2384,7 +2386,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "pledgedCollateral",
       "pledgedCollateral():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -2394,7 +2396,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "pledgedCollateral",
       "pledgedCollateral():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2422,7 +2424,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "quoteTokenAddress",
       "quoteTokenAddress():(address)",
-      [],
+      []
     );
 
     return result[0].toAddress();
@@ -2432,7 +2434,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "quoteTokenAddress",
       "quoteTokenAddress():(address)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2445,7 +2447,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "quoteTokenScale",
       "quoteTokenScale():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -2455,7 +2457,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "quoteTokenScale",
       "quoteTokenScale():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2466,34 +2468,34 @@ export class ERC20Pool extends ethereum.SmartContract {
 
   removeCollateral(
     maxAmount_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ERC20Pool__removeCollateralResult {
     let result = super.call(
       "removeCollateral",
       "removeCollateral(uint256,uint256):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return new ERC20Pool__removeCollateralResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
   try_removeCollateral(
     maxAmount_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<ERC20Pool__removeCollateralResult> {
     let result = super.tryCall(
       "removeCollateral",
       "removeCollateral(uint256,uint256):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2502,41 +2504,41 @@ export class ERC20Pool extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(
       new ERC20Pool__removeCollateralResult(
         value[0].toBigInt(),
-        value[1].toBigInt(),
-      ),
+        value[1].toBigInt()
+      )
     );
   }
 
   removeQuoteToken(
     maxAmount_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ERC20Pool__removeQuoteTokenResult {
     let result = super.call(
       "removeQuoteToken",
       "removeQuoteToken(uint256,uint256):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
 
     return new ERC20Pool__removeQuoteTokenResult(
       result[0].toBigInt(),
-      result[1].toBigInt(),
+      result[1].toBigInt()
     );
   }
 
   try_removeQuoteToken(
     maxAmount_: BigInt,
-    index_: BigInt,
+    index_: BigInt
   ): ethereum.CallResult<ERC20Pool__removeQuoteTokenResult> {
     let result = super.tryCall(
       "removeQuoteToken",
       "removeQuoteToken(uint256,uint256):(uint256,uint256)",
       [
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
-        ethereum.Value.fromUnsignedBigInt(index_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(index_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2545,8 +2547,8 @@ export class ERC20Pool extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(
       new ERC20Pool__removeQuoteTokenResult(
         value[0].toBigInt(),
-        value[1].toBigInt(),
-      ),
+        value[1].toBigInt()
+      )
     );
   }
 
@@ -2555,7 +2557,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     maxQuoteTokenAmountToRepay_: BigInt,
     collateralAmountToPull_: BigInt,
     collateralReceiver_: Address,
-    limitIndex_: BigInt,
+    limitIndex_: BigInt
   ): BigInt {
     let result = super.call(
       "repayDebt",
@@ -2565,8 +2567,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromUnsignedBigInt(maxQuoteTokenAmountToRepay_),
         ethereum.Value.fromUnsignedBigInt(collateralAmountToPull_),
         ethereum.Value.fromAddress(collateralReceiver_),
-        ethereum.Value.fromUnsignedBigInt(limitIndex_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(limitIndex_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -2577,7 +2579,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     maxQuoteTokenAmountToRepay_: BigInt,
     collateralAmountToPull_: BigInt,
     collateralReceiver_: Address,
-    limitIndex_: BigInt,
+    limitIndex_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "repayDebt",
@@ -2587,8 +2589,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromUnsignedBigInt(maxQuoteTokenAmountToRepay_),
         ethereum.Value.fromUnsignedBigInt(collateralAmountToPull_),
         ethereum.Value.fromAddress(collateralReceiver_),
-        ethereum.Value.fromUnsignedBigInt(limitIndex_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(limitIndex_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2601,7 +2603,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "reservesInfo",
       "reservesInfo():(uint256,uint256,uint256,uint256,uint256)",
-      [],
+      []
     );
 
     return new ERC20Pool__reservesInfoResult(
@@ -2609,7 +2611,7 @@ export class ERC20Pool extends ethereum.SmartContract {
       result[1].toBigInt(),
       result[2].toBigInt(),
       result[3].toBigInt(),
-      result[4].toBigInt(),
+      result[4].toBigInt()
     );
   }
 
@@ -2617,7 +2619,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "reservesInfo",
       "reservesInfo():(uint256,uint256,uint256,uint256,uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2629,48 +2631,48 @@ export class ERC20Pool extends ethereum.SmartContract {
         value[1].toBigInt(),
         value[2].toBigInt(),
         value[3].toBigInt(),
-        value[4].toBigInt(),
-      ),
+        value[4].toBigInt()
+      )
     );
   }
 
   settle(
     borrowerAddress_: Address,
-    maxDepth_: BigInt,
+    maxDepth_: BigInt
   ): ERC20Pool__settleResult {
     let result = super.call(
       "settle",
       "settle(address,uint256):(uint256,bool)",
       [
         ethereum.Value.fromAddress(borrowerAddress_),
-        ethereum.Value.fromUnsignedBigInt(maxDepth_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(maxDepth_)
+      ]
     );
 
     return new ERC20Pool__settleResult(
       result[0].toBigInt(),
-      result[1].toBoolean(),
+      result[1].toBoolean()
     );
   }
 
   try_settle(
     borrowerAddress_: Address,
-    maxDepth_: BigInt,
+    maxDepth_: BigInt
   ): ethereum.CallResult<ERC20Pool__settleResult> {
     let result = super.tryCall(
       "settle",
       "settle(address,uint256):(uint256,bool)",
       [
         ethereum.Value.fromAddress(borrowerAddress_),
-        ethereum.Value.fromUnsignedBigInt(maxDepth_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(maxDepth_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
     return ethereum.CallResult.fromValue(
-      new ERC20Pool__settleResult(value[0].toBigInt(), value[1].toBoolean()),
+      new ERC20Pool__settleResult(value[0].toBigInt(), value[1].toBoolean())
     );
   }
 
@@ -2678,7 +2680,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     borrowerAddress_: Address,
     maxAmount_: BigInt,
     callee_: Address,
-    data_: Bytes,
+    data_: Bytes
   ): BigInt {
     let result = super.call(
       "take",
@@ -2687,8 +2689,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromAddress(borrowerAddress_),
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
         ethereum.Value.fromAddress(callee_),
-        ethereum.Value.fromBytes(data_),
-      ],
+        ethereum.Value.fromBytes(data_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -2698,7 +2700,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     borrowerAddress_: Address,
     maxAmount_: BigInt,
     callee_: Address,
-    data_: Bytes,
+    data_: Bytes
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "take",
@@ -2707,8 +2709,8 @@ export class ERC20Pool extends ethereum.SmartContract {
         ethereum.Value.fromAddress(borrowerAddress_),
         ethereum.Value.fromUnsignedBigInt(maxAmount_),
         ethereum.Value.fromAddress(callee_),
-        ethereum.Value.fromBytes(data_),
-      ],
+        ethereum.Value.fromBytes(data_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2719,7 +2721,7 @@ export class ERC20Pool extends ethereum.SmartContract {
 
   takeReserves(maxAmount_: BigInt): BigInt {
     let result = super.call("takeReserves", "takeReserves(uint256):(uint256)", [
-      ethereum.Value.fromUnsignedBigInt(maxAmount_),
+      ethereum.Value.fromUnsignedBigInt(maxAmount_)
     ]);
 
     return result[0].toBigInt();
@@ -2729,7 +2731,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "takeReserves",
       "takeReserves(uint256):(uint256)",
-      [ethereum.Value.fromUnsignedBigInt(maxAmount_)],
+      [ethereum.Value.fromUnsignedBigInt(maxAmount_)]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2742,7 +2744,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "totalAuctionsInPool",
       "totalAuctionsInPool():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -2752,7 +2754,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "totalAuctionsInPool",
       "totalAuctionsInPool():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2780,7 +2782,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.call(
       "totalT0DebtInAuction",
       "totalT0DebtInAuction():(uint256)",
-      [],
+      []
     );
 
     return result[0].toBigInt();
@@ -2790,7 +2792,7 @@ export class ERC20Pool extends ethereum.SmartContract {
     let result = super.tryCall(
       "totalT0DebtInAuction",
       "totalT0DebtInAuction():(uint256)",
-      [],
+      []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
@@ -2805,8 +2807,8 @@ export class ERC20Pool extends ethereum.SmartContract {
       "withdrawBonds(address,uint256):(uint256)",
       [
         ethereum.Value.fromAddress(recipient_),
-        ethereum.Value.fromUnsignedBigInt(maxAmount_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(maxAmount_)
+      ]
     );
 
     return result[0].toBigInt();
@@ -2814,15 +2816,15 @@ export class ERC20Pool extends ethereum.SmartContract {
 
   try_withdrawBonds(
     recipient_: Address,
-    maxAmount_: BigInt,
+    maxAmount_: BigInt
   ): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
       "withdrawBonds",
       "withdrawBonds(address,uint256):(uint256)",
       [
         ethereum.Value.fromAddress(recipient_),
-        ethereum.Value.fromUnsignedBigInt(maxAmount_),
-      ],
+        ethereum.Value.fromUnsignedBigInt(maxAmount_)
+      ]
     );
     if (result.reverted) {
       return new ethereum.CallResult();
